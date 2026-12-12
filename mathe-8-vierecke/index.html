@@ -78,13 +78,29 @@ h2{font-size:22px;margin-bottom:10px}
 </style>
 
 <style>
-.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.fcard{display:flex;flex-direction:column;gap:6px}
-.fcard h3{font-size:19px}
-.fcard .fx{font-family:var(--display);font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
-.fcard .fx b{background:var(--marker);padding:0 4px;border-radius:2px}
-.fcard .note{font-size:15px;color:var(--muted)}
-.fcard.hide .fx,.fcard.hide .note{filter:blur(7px);cursor:pointer;user-select:none}
+.basics{display:grid;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.basics h3{font-size:18px;margin-bottom:4px}.basics p{margin:0}
+.fcs{display:flex;flex-direction:column;gap:18px}
+.fc{display:grid;grid-template-columns:250px 1fr;gap:8px 26px;align-items:start}
+.fc h3{font-size:24px;margin-bottom:4px}
+.fc-l,.fc-r{display:flex;flex-direction:column;gap:10px;min-width:0}
+.keys{margin:0;font-size:15.5px}
+.rule{display:grid;grid-template-columns:74px 1fr;gap:2px 12px;align-items:baseline;border-left:5px solid var(--marker);padding-left:12px}
+.tag{font-size:13.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.fx{font-family:var(--display);font-weight:600;font-size:22px;font-variant-numeric:tabular-nums}
+.fx b{background:var(--marker);padding:0 5px;border-radius:2px}
+.say{grid-column:2;margin:0;font-size:16px}
+.why{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:center;font-size:16px}
+.why p{margin:0}.why:not(:has(.whyfig)){grid-template-columns:1fr}
+.ex{background:#eef3fb;border-radius:6px;padding:10px 14px;font-size:16px;display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+.warn{margin:0;font-size:15.5px;color:var(--red)}
+.quiz .fx b{filter:blur(8px);cursor:pointer;user-select:none}.quiz .rule.open .fx b{filter:none}
+.quiz .say,.quiz .why,.quiz .ex,.quiz .warn{display:none}.quiz .rule.open .say{display:block}
+.quiz .rule{cursor:pointer}
+.fig .ghost{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-dasharray:4 3}
+.fig .cut{fill:#f3b3a0;stroke:var(--ink);stroke-width:1.4}
+.fig .kl2{stroke:var(--ink);stroke-opacity:.3;stroke-width:1}
+@media (max-width:640px){.fc{grid-template-columns:1fr}.fc-l svg{max-width:260px}.why{grid-template-columns:1fr}.whyfig{max-width:220px}}
 svg.fig{width:100%;max-width:340px;height:auto;display:block}
 .fig .shape{fill:#fff6bf;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 .fig .tp{fill-opacity:.5}
@@ -782,24 +798,74 @@ function vStart(){app.innerHTML='';
   app.append(pl);}
 
 function vFormeln(){app.innerHTML='';
-  const sq=[[0,0],[4,0],[4,4],[0,4]];
-  const cards=[
-   ['Rechteck',Fig([[0,0],[7,0],[7,4],[0,4]],{H:150}).poly([[0,0],[7,0],[7,4],[0,4]]).lab([0,0],[7,0],'a').lab([7,0],[7,4],'b').svg(),'A = <b>a · b</b>','u = <b>2 · (a + b)</b>','Fläche in cm², Umfang in cm.'],
-   ['Quadrat',Fig(sq,{H:150}).poly(sq).lab([0,0],[4,0],'a').lab([4,0],[4,4],'a').svg(),'A = <b>a · a</b>','u = <b>4 · a</b>','a² heißt a mal a, nicht 2 mal a.'],
-   ['Parallelogramm',Fig([[0,0],[7,0],[9,4],[2,4]],{H:150}).poly([[0,0],[7,0],[9,4],[2,4]]).seg([2,0],[2,4]).ra([2,0],[1,0],[0,1]).lab([0,0],[7,0],'g').lab([7,0],[9,4],'b').lab([2,0],[2,4],'h',{ref:[1,2],cls:'labp'}).svg(),'A = <b>g · h</b>','u = <b>2 · (g + b)</b>','h steht senkrecht auf g. Nie die schräge Seite in die Flächenformel setzen.'],
-   ['Dreieck',Fig([[0,0],[8,0],[3,5]],{H:150}).poly([[0,0],[8,0],[3,5]]).seg([3,0],[3,5]).ra([3,0],[1,0],[0,1]).lab([0,0],[8,0],'g').lab([0,0],[3,5],'a').lab([8,0],[3,5],'b').lab([3,0],[3,5],'h',{ref:[2,2],cls:'labp'}).svg(),'A = <b>g · h : 2</b>','u = <b>a + b + g</b>','Ein Dreieck ist ein halbes Parallelogramm. Deshalb : 2.'],
-   ['Trapez',Fig([[0,0],[9,0],[7,4],[2,4]],{H:150}).poly([[0,0],[9,0],[7,4],[2,4]]).seg([2,0],[2,4]).ra([2,0],[1,0],[0,1]).lab([0,0],[9,0],'a').lab([2,4],[7,4],'c').lab([9,0],[7,4],'b').lab([0,0],[2,4],'d').lab([2,0],[2,4],'h',{ref:[1,2],cls:'labp'}).svg(),'A = <b>(a + c) · h : 2</b>','u = <b>a + b + c + d</b>','a und c sind die beiden parallelen Seiten. Erst die Klammer rechnen.'],
-   ['Drachen',dkFig(2,5,2.5,'a','b','e','f'),'A = <b>e · f : 2</b>','u = <b>2 · (a + b)</b>','e und f sind die Diagonalen. Sie stehen senkrecht aufeinander.'],
-   ['Raute',dkFig(4,4,2.5,'a',null,'e','f'),'A = <b>e · f : 2</b>','u = <b>4 · a</b>','Vier gleich lange Seiten. Die Raute ist Drachen und Parallelogramm zugleich.']];
-  const head=el('section',{class:'sheet'},`<h2>Formelkarten</h2><p style="margin:0 0 12px;max-width:62ch">Erst lesen, dann verdecken: Sag die Formel laut und tipp zum Aufdecken auf die Karte. Was du nicht sofort weißt, schreibst du dreimal ins Heft.</p>`);
-  let hidden=false;const tog=el('button',{class:'btn'},'Formeln verdecken');head.append(tog);app.append(head);
-  const grid=el('div',{class:'cards'});
-  cards.forEach(c=>{const d=el('div',{class:'sheet fcard',tabindex:'0'},`<h3>${c[0]}</h3>${c[1]}<div class="fx">${c[2]}</div><div class="fx">${c[3]}</div><div class="note">${c[4]}</div>`);const rev=()=>d.classList.remove('hide');d.addEventListener('click',rev);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')rev();});grid.append(d);});
-  tog.addEventListener('click',()=>{hidden=!hidden;tog.textContent=hidden?'Alle Formeln zeigen':'Formeln verdecken';grid.querySelectorAll('.fcard').forEach(d=>d.classList.toggle('hide',hidden));});
-  app.append(grid);
-  app.append(el('section',{class:'sheet'},`<h2>Drei Dinge, die Punkte retten</h2>
-   <p><b>Fehlende Größe gesucht?</b> Setz ein, was du kennst, und rechne rückwärts. Beispiel Dreieck mit A = 24 cm² und g = 8 cm: 24 = 8 · h : 2. Erst mal 2: 48 = 8 · h. Dann durch 8: <mark>h = 6 cm</mark>.</p>
-   <p><b>Einheiten zuerst.</b> Alle Längen in dieselbe Einheit bringen, dann rechnen. 1 m = 10 dm = 100 cm = 1000 mm.</p>
+  const R=(a,b)=>[[0,0],[a,0],[a,b],[0,b]],o={H:160,pad:30};
+  let g1=Fig(R(5,3),{H:140,pad:26}).poly(R(5,3));for(let i=1;i<5;i++)g1.seg([i,0],[i,3],'kl2');for(let j=1;j<3;j++)g1.seg([0,j],[5,j],'kl2');g1=g1.lab([0,0],[5,0],'5 cm').lab([5,0],[5,3],'3 cm').svg();
+  const kite=[[0,2],[2.5,0],[0,-5],[-2.5,0]],rh=[[0,4],[3,0],[0,-4],[-3,0]];
+  const C=[
+   {n:'Rechteck',sk:Fig(R(5,3),o).poly(R(5,3)).lab([0,0],[5,0],'a').lab([5,0],[5,3],'b').svg(),
+    keys:'<b>a</b> = Länge, <b>b</b> = Breite',
+    A:'a · b',As:'Länge mal Breite.',u:'2 · (a + b)',us:'a und b zusammenzählen, dann verdoppeln. Jede Seite gibt es ja zweimal.',
+    why:g1,wt:'Leg das Rechteck mit Kästchen aus: 3 Reihen mit je 5 Kästchen sind 3 · 5 = 15 Kästchen. Jedes Kästchen ist 1 cm² groß.',
+    ex:['a = 5 cm, b = 3 cm','A = 5 · 3 = <b>15 cm²</b>','u = 2 · (5 + 3) = 2 · 8 = <b>16 cm</b>'],warn:'Fläche bekommt cm², Umfang nur cm.'},
+   {n:'Quadrat',sk:Fig(R(4,4),o).poly(R(4,4)).lab([0,0],[4,0],'a').lab([4,0],[4,4],'a').svg(),
+    keys:'<b>a</b> = Seitenlänge. Alle vier Seiten sind gleich lang.',
+    A:'a · a',As:'Seite mal Seite. Man schreibt auch a².',u:'4 · a',us:'Viermal dieselbe Seite.',
+    wt:'Ein Quadrat ist ein Rechteck, bei dem Länge und Breite gleich sind. Aus a · b wird deshalb a · a.',
+    ex:['a = 6 cm','A = 6 · 6 = <b>36 cm²</b>','u = 4 · 6 = <b>24 cm</b>'],warn:'a² heißt a mal a. 6² ist 36, nicht 12.'},
+   {n:'Parallelogramm',sk:Fig([[0,0],[6,0],[8,3],[2,3]],o).poly([[0,0],[6,0],[8,3],[2,3]]).seg([2,0],[2,3]).ra([2,0],[1,0],[0,1]).lab([0,0],[6,0],'g').lab([6,0],[8,3],'b').lab([2,0],[2,3],'h',{ref:[1,1.5],cls:'labp'}).svg(),
+    keys:'<b>g</b> = Grundseite (unten), <b>h</b> = Höhe (blau, senkrecht auf g), <b>b</b> = schräge Seite',
+    A:'g · h',As:'Grundseite mal Höhe.',u:'2 · (g + b)',us:'Grundseite und schräge Seite zusammenzählen, dann verdoppeln.',
+    why:Fig(R(8,3),{H:140,pad:26}).poly([[0,0],[6,0],[8,3],[2,3]]).poly([[0,0],[2,0],[2,3]],'cut').poly([[6,0],[8,0],[8,3]],'ghost').lab([2,0],[8,0],'g').lab([8,0],[8,3],'h').svg(),
+    wt:'Schneide links das rote Dreieck ab und setz es rechts wieder an. Jetzt hast du ein Rechteck mit den Seiten g und h. Die Fläche ist dieselbe geblieben.',
+    ex:['g = 6 cm, h = 3 cm, b = 3,6 cm','A = 6 · 3 = <b>18 cm²</b>','u = 2 · (6 + 3,6) = 2 · 9,6 = <b>19,2 cm</b>'],warn:'Die schräge Seite b brauchst du nur für den Umfang. In die Flächenformel gehört die Höhe.'},
+   {n:'Dreieck',sk:Fig([[0,0],[6,0],[2,4]],o).poly([[0,0],[6,0],[2,4]]).seg([2,0],[2,4]).ra([2,0],[1,0],[0,1]).lab([0,0],[6,0],'g').lab([0,0],[2,4],'a').lab([6,0],[2,4],'b').txt([2,1.3],'h',{anchor:'start',dx:5,cls:'labp'}).svg(),
+    keys:'<b>g</b> = Grundseite (unten), <b>h</b> = Höhe (blau, senkrecht von der Spitze auf g), <b>a</b> und <b>b</b> = die anderen Seiten',
+    A:'g · h : 2',As:'Grundseite mal Höhe, dann halbieren.',u:'a + b + g',us:'Alle drei Seiten zusammenzählen.',
+    why:Fig(R(8,4),{H:140,pad:26}).poly([[0,0],[6,0],[2,4]]).poly([[6,0],[8,4],[2,4]],'ghost').seg([2,0],[2,4]).lab([0,0],[6,0],'g').txt([2,1.3],'h',{anchor:'start',dx:5,cls:'labp'}).svg(),
+    wt:'Leg ein zweites, gleiches Dreieck umgedreht daneben. Zusammen ergeben sie ein Parallelogramm mit der Fläche g · h. Ein Dreieck ist genau die Hälfte davon.',
+    ex:['g = 6 cm, h = 4 cm, a = 4,5 cm, b = 5,7 cm','A = 6 · 4 : 2 = 24 : 2 = <b>12 cm²</b>','u = 4,5 + 5,7 + 6 = <b>16,2 cm</b>'],warn:'Das „: 2“ wird am häufigsten vergessen.'},
+   {n:'Trapez',sk:Fig([[0,0],[7,0],[5,3],[2,3]],o).poly([[0,0],[7,0],[5,3],[2,3]]).seg([2,0],[2,3]).ra([2,0],[1,0],[0,1]).lab([0,0],[7,0],'a').lab([2,3],[5,3],'c').lab([7,0],[5,3],'b').lab([0,0],[2,3],'d').lab([2,0],[2,3],'h',{ref:[1,1.5],cls:'labp'}).svg(),
+    keys:'<b>a</b> und <b>c</b> = die beiden parallelen Seiten (unten und oben), <b>h</b> = Höhe (blau, der Abstand zwischen a und c), <b>b</b> und <b>d</b> = die anderen beiden Seiten',
+    A:'(a + c) · h : 2',As:'Die parallelen Seiten zusammenzählen, mal Höhe, dann halbieren.',u:'a + b + c + d',us:'Alle vier Seiten zusammenzählen.',
+    why:Fig(R(10,3),{H:130,pad:26}).poly([[0,0],[6,0],[4,3],[1,3]]).poly([[6,0],[9,0],[10,3],[4,3]],'ghost').lab([0,0],[6,0],'a').lab([6,0],[9,0],'c').lab([1,3],[4,3],'c').lab([4,3],[10,3],'a').svg(),
+    wt:'Leg ein zweites, gleiches Trapez umgedreht daneben. Zusammen ergeben sie ein Parallelogramm mit der Grundseite a + c und der Höhe h. Ein Trapez ist die Hälfte davon.',
+    ex:['a = 7 cm, c = 3 cm, h = 3 cm, b = d = 3,6 cm','A = (7 + 3) · 3 : 2 = 10 · 3 : 2 = <b>15 cm²</b>','u = 7 + 3,6 + 3 + 3,6 = <b>17,2 cm</b>'],warn:'Erst die Klammer ausrechnen, dann mal h, dann durch 2.'},
+   {n:'Drachen',sk:dkFig(2,5,2.5,'a','b','e','f'),
+    keys:'<b>e</b> und <b>f</b> = die Diagonalen (blau, von Ecke zu gegenüberliegender Ecke), <b>a</b> = kurze Seite, <b>b</b> = lange Seite',
+    A:'e · f : 2',As:'Diagonale mal Diagonale, dann halbieren.',u:'2 · (a + b)',us:'Kurze und lange Seite zusammenzählen, dann verdoppeln.',
+    why:Fig([[-2.5,-5],[2.5,2]],{H:170,pad:26}).poly([[-2.5,-5],[2.5,-5],[2.5,2],[-2.5,2]],'ghost').poly(kite).seg([0,2],[0,-5]).seg([-2.5,0],[2.5,0]).lab([-2.5,-5],[2.5,-5],'f').lab([2.5,-5],[2.5,2],'e').svg(),
+    wt:'Zeichne ein Rechteck um den Drachen. Es ist e lang und f breit, hat also die Fläche e · f. Der Drachen füllt genau die Hälfte davon aus: Jedes der vier Eck-Dreiecke außen passt auf ein Dreieck innen.',
+    ex:['e = 7 cm, f = 5 cm, a = 3,2 cm, b = 5,6 cm','A = 7 · 5 : 2 = 35 : 2 = <b>17,5 cm²</b>','u = 2 · (3,2 + 5,6) = 2 · 8,8 = <b>17,6 cm</b>'],warn:'e und f liegen innen. Für den Umfang brauchst du die Seiten a und b.'},
+   {n:'Raute',sk:dkFig(4,4,3,'a',null,'e','f'),
+    keys:'<b>e</b> und <b>f</b> = die Diagonalen (blau), <b>a</b> = Seitenlänge. Alle vier Seiten sind gleich lang.',
+    A:'e · f : 2',As:'Wie beim Drachen: Diagonale mal Diagonale, dann halbieren.',u:'4 · a',us:'Viermal dieselbe Seite.',
+    wt:'Eine Raute ist ein Drachen mit vier gleich langen Seiten. Deshalb gilt dieselbe Flächenformel.',
+    ex:['e = 8 cm, f = 6 cm, a = 5 cm','A = 8 · 6 : 2 = 48 : 2 = <b>24 cm²</b>','u = 4 · 5 = <b>20 cm</b>'],warn:'a · a gilt nur beim Quadrat, nicht bei der Raute.'}];
+  app.append(el('section',{class:'sheet'},`<h2>Erst die Grundideen</h2><div class="basics">
+   <div><h3>Flächeninhalt A</h3><p>Wie viel Platz ist <mark>innen</mark>? Man zählt, wie viele Kästchen von 1 cm mal 1 cm hineinpassen. Deshalb heißt die Einheit cm² (oder m², mm²).</p></div>
+   <div><h3>Umfang u</h3><p>Wie lang ist der <mark>Rand</mark>? Stell dir vor, du läufst einmal außen herum und zählst alle Strecken zusammen. Das Ergebnis ist eine Länge, also cm oder m.</p></div>
+   <div><h3>Höhe h</h3><p>Die Höhe geht immer <mark>senkrecht</mark> nach oben, also im rechten Winkel zur Grundseite. Sie ist nie eine schräge Seite. In den Zeichnungen ist sie blau gestrichelt.</p></div>
+   <div><h3>Schreibweise</h3><p>Der Punkt „·“ heißt mal, der Doppelpunkt „:“ heißt geteilt durch. Steht etwas in Klammern, rechnest du das zuerst.</p></div></div>`));
+  const head=el('section',{class:'sheet'},`<h2>Die sieben Figuren</h2><p style="margin:0 0 12px;max-width:62ch">Lies jede Karte von links nach rechts: Was bedeuten die Buchstaben, wie lautet die Formel, warum stimmt sie, und wie rechnet man damit. Wenn du alles verstanden hast, schalt auf Abfragen um und sag die Formeln auswendig.</p>`);
+  let quiz=false;const tog=el('button',{class:'btn'},'Abfragen: Formeln verdecken');head.append(tog);app.append(head);
+  const list=el('div',{class:'fcs'});
+  C.forEach(c=>{const d=el('article',{class:'sheet fc'},`<div class="fc-l"><h3>${c.n}</h3>${c.sk}<p class="keys">${c.keys}</p></div>
+    <div class="fc-r"><div class="rule" tabindex="0"><span class="tag">Fläche</span><div class="fx">A = <b>${c.A}</b></div><p class="say">${c.As}</p></div>
+    <div class="rule" tabindex="0"><span class="tag">Umfang</span><div class="fx">u = <b>${c.u}</b></div><p class="say">${c.us}</p></div>
+    <div class="why">${c.why?`<div class="whyfig">${c.why}</div>`:''}<p><b>Warum stimmt das?</b> ${c.wt}</p></div>
+    <div class="ex"><b>Beispiel</b>${c.ex.map(x=>`<span>${x}</span>`).join('')}</div>
+    <p class="warn"><b>Achtung:</b> ${c.warn}</p></div>`);
+    d.querySelectorAll('.rule').forEach(r=>{const rev=()=>r.classList.add('open');r.addEventListener('click',rev);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')rev();});});list.append(d);});
+  tog.addEventListener('click',()=>{quiz=!quiz;tog.textContent=quiz?'Zurück zum Lernen: alles zeigen':'Abfragen: Formeln verdecken';list.classList.toggle('quiz',quiz);list.querySelectorAll('.rule').forEach(r=>r.classList.remove('open'));});
+  app.append(list);
+  app.append(el('section',{class:'sheet'},`<h2>Rückwärts rechnen: Eine Größe fehlt</h2>
+   <p style="max-width:64ch">Manchmal kennst du den Flächeninhalt schon und sollst eine Seite oder die Höhe finden. Dann gehst du die Formel rückwärts und machst jeden Rechenschritt wieder rückgängig: Aus „mal“ wird „geteilt“, aus „geteilt“ wird „mal“.</p>
+   <div class="basics"><div class="ex"><b>Rechteck: A = 24 cm², a = 6 cm. Wie lang ist b?</b><span>Formel mit Zahlen: 24 = 6 · b</span><span>„mal 6“ rückgängig machen: 24 : 6</span><span><b>b = 4 cm</b></span></div>
+   <div class="ex"><b>Dreieck: A = 24 cm², g = 8 cm. Wie hoch ist es?</b><span>Formel mit Zahlen: 24 = 8 · h : 2</span><span>Zuerst „: 2“ rückgängig machen: 24 · 2 = 48</span><span>Dann „mal 8“ rückgängig machen: 48 : 8</span><span><b>h = 6 cm</b></span></div>
+   <div class="ex"><b>Trapez: A = 30 cm², a = 7 cm, c = 3 cm. Wie hoch ist es?</b><span>Klammer ausrechnen: 7 + 3 = 10</span><span>Formel mit Zahlen: 30 = 10 · h : 2</span><span>30 · 2 = 60, dann 60 : 10</span><span><b>h = 6 cm</b></span></div>
+   <div class="ex"><b>Probe machen</b><span>Setz dein Ergebnis in die Formel ein und rechne vorwärts.</span><span>Dreieck: 8 · 6 : 2 = 24 ✓</span><span>Kommt der gegebene Flächeninhalt heraus, stimmt es.</span></div></div>`));
+  app.append(el('section',{class:'sheet'},`<h2>Zwei Dinge, die Punkte retten</h2>
+   <p><b>Einheiten zuerst.</b> Alle Längen müssen dieselbe Einheit haben, bevor du rechnest. 1 m = 10 dm = 100 cm = 1000 mm. Beispiel: 2 m und 50 cm werden zu 2 m und 0,5 m.</p>
    <p style="margin-bottom:0"><b>Fläche oder Rand?</b> Bei Sachaufgaben fragst du dich: Wird etwas bedeckt (Rasen, Farbe, Fliesen)? Dann Flächeninhalt. Geht etwas außen herum (Zaun, Leiste, Rahmen)? Dann Umfang.</p>`));
   app.append(el('section',{class:'sheet'},`<h2>Haus der Vierecke</h2><p style="max-width:62ch">Je weiter oben ein Viereck im Haus steht, desto mehr Eigenschaften hat es. Ein Viereck hat immer auch alle Eigenschaften der Vierecke, die unter ihm stehen und mit ihm verbunden sind.</p>
    <div class="figbox"><svg class="fig" style="max-width:520px" viewBox="0 0 520 300" role="img" aria-label="Haus der Vierecke: oben Quadrat, darunter Rechteck und Raute, darunter Parallelogramm und Drachen, darunter Trapez, ganz unten das allgemeine Viereck">
