@@ -121,6 +121,17 @@ svg.fig{width:100%;max-width:340px;height:auto;display:block}
 .chip{background:var(--sheet);border:1.5px solid var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:38px;font-size:15.5px}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
 .pick{display:flex;flex-direction:column;gap:10px}
+.chip small{margin-left:7px;font-size:13px;opacity:.75;font-variant-numeric:tabular-nums}
+.chip.fin{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green)}
+.pd{display:inline-flex;gap:4px;vertical-align:-1px;margin-left:4px}
+.pd i{width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;display:block}
+.pd i.on{background:var(--green);border-color:var(--green)}
+.chip[aria-pressed="true"] .pd i.on{background:#6fdc9f;border-color:#6fdc9f}
+.prog{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--grid);padding-top:10px;font-size:15.5px;max-width:70ch}
+.meter{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-weight:700}
+.meter .tr{height:12px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.meter .tr b{display:block;height:100%;background:var(--green)}
+.nextup{background:#fff8cf;border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px;display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
 .pick .lbl{font-size:14px;font-weight:700;color:var(--muted)}
 .task{display:flex;flex-direction:column;gap:14px}
 .task .meta{display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--muted);font-weight:700;flex-wrap:wrap}
@@ -758,8 +769,8 @@ function renderTask(t,host,mode,cb){cb=cb||{};host.innerHTML='';const st={shown:
   const check=()=>{if(st.done)return;if(ctrls.every(c=>c.ok)){st.done=true;finish();}};
   const ctrls=t.parts.map(p=>{const box=el('div',{class:'part'});parts.append(box);return PART[p.k](p,box,mode,check);});
   const showSol=()=>{if($('.solution.main',extra))return;extra.append(el('div',{class:'solution main'},`<p class="h">Rechenweg</p>${t.sol.map(s=>`<p>${s}</p>`).join('')}`));};
-  function finish(){acts.innerHTML='';extra.append(el('div',{class:'banner ok'},st.shown?'Geschafft. Du hast dir den Rechenweg angesehen, deshalb zählt die Aufgabe nicht für den Lernstand. Probier gleich noch eine.':'Alles richtig.'));showSol();
-    const nx=el('button',{class:'btn',type:'button',onclick:()=>cb.next&&cb.next()},'Nächste Aufgabe');acts.append(nx);cb.done&&cb.done(!st.shown);nx.focus({preventScroll:true});}
+  function finish(){acts.innerHTML='';extra.append(el('div',{class:'banner ok'},st.shown?'Geschafft. Du hast dir den Rechenweg angesehen, deshalb zählt die Aufgabe nicht für den Lernstand. Probier gleich noch eine.':'Alles richtig.'));const r=cb.done&&cb.done(!st.shown);if(r)extra.append(r);showSol();
+    const nx=el('button',{class:'btn'+(r&&r.querySelector('button')?' ghost':''),type:'button',onclick:()=>cb.next&&cb.next()},'Noch eine Aufgabe dieser Art');acts.append(nx);nx.focus({preventScroll:true});}
   const acts=el('div',{class:'actions'});
   if(mode==='practice'){
     const needs=ctrls.some(c=>!c.auto);
@@ -786,7 +797,7 @@ function vStart(){app.innerHTML='';
   g.append(el('button',{class:'btn',onclick:()=>{if(no)sel=no;go('ueben');}},no?`Weiter üben: ${TNAME[no.topic]}, Stufe ${ROM[no.afb]}`:'Gemischt weiter üben'),el('button',{class:'btn ghost',onclick:()=>go('formeln')},'Formeln ansehen'));
   app.append(hero);
 
-  const m=el('section',{class:'sheet'},`<h2>Dein Lernstand</h2><table class="matrix"><thead><tr><th>Thema</th><th class="c">Stufe I</th><th class="c">Stufe II</th><th class="c">Stufe III</th></tr></thead><tbody></tbody></table><p class="legend">Ein grüner Punkt steht für eine Aufgabe, die du ohne Blick in den Rechenweg gelöst hast. Zwei Punkte: Das Feld sitzt. Tipp auf ein Feld, um genau dort zu üben. Der Lernstand wird nur auf diesem Gerät gespeichert.</p>`);
+  const m=el('section',{class:'sheet'},`<h2>Dein Lernstand</h2><div class="meter" style="margin-bottom:10px;max-width:520px"><span class="tr"><b style="width:${totalSum()/54*100}%"></b></span><span>${totalSum()} von 54 Punkten</span></div><table class="matrix"><thead><tr><th>Thema</th><th class="c">Stufe I</th><th class="c">Stufe II</th><th class="c">Stufe III</th></tr></thead><tbody></tbody></table><p class="legend">Ein grüner Punkt steht für eine Aufgabe, die du ohne Blick in den Rechenweg gelöst hast. Zwei Punkte: Das Feld sitzt. Tipp auf ein Feld, um genau dort zu üben. Der Lernstand wird nur auf diesem Gerät gespeichert.</p>`);
   const tb=$('tbody',m);TOPICS.forEach(t=>{const tr=el('tr',{},`<td>${t[1]}</td>`);[1,2,3].forEach(a=>{const c=cellOf(t[0],a),td=el('td',{class:'c'});td.append(el('button',{class:'cell'+(c.ok>=2?' full':''),'aria-label':`${t[1]}, Stufe ${ROM[a]}: ${Math.min(c.ok,2)} von 2 gelöst`,onclick:()=>{sel={topic:t[0],afb:a};go('ueben');}},`<i class="${c.ok>=1?'on':''}"></i><i class="${c.ok>=2?'on':''}"></i>`));tr.append(td);});tb.append(tr);});
   app.append(m);
 
@@ -874,13 +885,33 @@ function vFormeln(){app.innerHTML='';
    <g class="lab" text-anchor="middle"><text x="260" y="35">Quadrat</text><text x="150" y="105">Rechteck</text><text x="370" y="105">Raute</text><text x="155" y="175">Parallelogramm</text><text x="400" y="175">Drachen</text><text x="150" y="245">Trapez</text><text x="260" y="285">Viereck</text></g></svg></div>
    <p class="note muted" style="margin-bottom:0;font-size:15px">So liest du es: Das Quadrat ist ein besonderes Rechteck und eine besondere Raute. Die Raute ist ein besonderes Parallelogramm und ein besonderer Drachen. Vergleich die Anordnung mit dem Haus aus deinem Heft, manche Bücher zeichnen noch das symmetrische Trapez dazu.</p>`));}
 
+const okOf=(t,a)=>Math.min(cellOf(t,a).ok,2);
+const topicSum=t=>okOf(t,1)+okOf(t,2)+okOf(t,3);
+const totalSum=()=>TOPICS.reduce((n,t)=>n+topicSum(t[0]),0);
+const dots=n=>`<span class="pd"><i class="${n>=1?'on':''}"></i><i class="${n>=2?'on':''}"></i></span>`;
 function vUeben(){app.innerHTML='';
-  const pk=el('section',{class:'sheet pick'},`<div class="lbl">Thema</div><div class="chips" id="ct"></div><div class="lbl">Stufe</div><div class="chips" id="ca"></div>`);
+  const pk=el('section',{class:'sheet pick'},`<div class="lbl">Thema</div><div class="chips" id="ct"></div><div class="lbl">Stufe</div><div class="chips" id="ca"></div><div class="prog" id="pg" aria-live="polite"></div>`);
   const host=el('section',{class:'sheet',style:'scroll-margin-top:70px'});app.append(pk,host);
-  let first=true;const load=()=>{const t=nextTask(sel.topic,sel.afb);if(!first)host.scrollIntoView({block:'start'});first=false;renderTask(t,host,'practice',{next:load,done:clean=>{const k=t.topic+'|'+t.afb,c=store.cells[k]||{ok:0,seen:0};c.seen++;if(clean)c.ok++;store.cells[k]=c;save();}});};
-  const draw=()=>{const ct=$('#ct',pk),ca=$('#ca',pk);ct.innerHTML='';ca.innerHTML='';
-    TOPICS.concat([['mix','Gemischt']]).forEach(t=>ct.append(el('button',{class:'chip','aria-pressed':String(sel.topic===t[0]),onclick:()=>{sel.topic=t[0];draw();load();}},t[1])));
-    [1,2,3].forEach(a=>ca.append(el('button',{class:'chip','aria-pressed':String(sel.afb===a),onclick:()=>{sel.afb=a;draw();load();}},AFBN[a])));};
+  let first=true;
+  const jump=(to)=>{sel=to;draw();load();};
+  const done=(t,clean)=>{const k=t.topic+'|'+t.afb,c=store.cells[k]||{ok:0,seen:0};c.seen++;if(clean)c.ok++;store.cells[k]=c;save();draw();if(!clean)return null;
+    const name=`${TNAME[t.topic]}, Stufe ${ROM[t.afb]}`,box=el('div',{class:'nextup'});
+    if(c.ok===1){box.append(el('span',{},`Erster grüner Punkt für <b>${name}</b>. Noch eine richtige Aufgabe, dann sitzt diese Stufe.`));return box;}
+    let msg=c.ok===2?`<b>${name}</b> sitzt: zwei Aufgaben ohne Hilfe gelöst.`:`<b>${name}</b> sitzt schon. Hier musst du nicht weiterüben.`,to=null,lab='';
+    const na=[1,2,3].find(a=>okOf(t.topic,a)<2);
+    if(na&&sel.topic!=='mix'){to={topic:t.topic,afb:na};lab=`Weiter mit Stufe ${ROM[na]}`;}
+    else{if(!na)msg+=` Damit ist ${TNAME[t.topic]} komplett.`;const no=nextOpen();if(no&&sel.topic!=='mix'){to=no;lab=`Weiter mit ${TNAME[no.topic]}, Stufe ${ROM[no.afb]}`;}else if(!no){msg+=' Alle Felder sind grün.';}}
+    box.append(el('span',{},msg));
+    if(to)box.append(el('button',{class:'btn small',type:'button',onclick:()=>jump(to)},lab));
+    else if(!nextOpen())box.append(el('button',{class:'btn small',type:'button',onclick:()=>go('test')},'Zur Probearbeit'));
+    return box;};
+  const load=()=>{const t=nextTask(sel.topic,sel.afb);if(!first)host.scrollIntoView({block:'start'});first=false;renderTask(t,host,'practice',{next:load,done:clean=>done(t,clean)});};
+  const draw=()=>{const ct=$('#ct',pk),ca=$('#ca',pk),pg=$('#pg',pk);ct.innerHTML='';ca.innerHTML='';
+    TOPICS.forEach(t=>{const n=topicSum(t[0]);ct.append(el('button',{class:'chip'+(n===6?' fin':''),'aria-pressed':String(sel.topic===t[0]),onclick:()=>jump({topic:t[0],afb:sel.afb})},`${t[1]}<small>${n===6?'fertig':n+'/6'}</small>`));});
+    ct.append(el('button',{class:'chip','aria-pressed':String(sel.topic==='mix'),onclick:()=>jump({topic:'mix',afb:sel.afb})},'Gemischt'));
+    [1,2,3].forEach(a=>ca.append(el('button',{class:'chip','aria-pressed':String(sel.afb===a),onclick:()=>jump({topic:sel.topic,afb:a})},AFBN[a]+(sel.topic==='mix'?'':' '+dots(okOf(sel.topic,a))))));
+    const tot=totalSum();
+    pg.innerHTML=(sel.topic==='mix'?'<span>Im gemischten Üben zählt jede Aufgabe für ihr eigenes Thema.</span>':`<span><b>${TNAME[sel.topic]}:</b> ${topicSum(sel.topic)} von 6 Punkten. Fertig bist du, wenn jede Stufe zwei grüne Punkte hat. Einen Punkt gibt es für jede Aufgabe, die du ohne Blick in den Rechenweg löst.</span>`)+`<span class="meter" role="img" aria-label="Insgesamt ${tot} von 54 Punkten"><span class="tr"><b style="width:${tot/54*100}%"></b></span><span>Insgesamt ${tot} von 54</span></span>`;};
   draw();load();}
 
 function vTest(){app.innerHTML='';
