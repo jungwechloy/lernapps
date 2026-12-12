@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Training Vierecke und Flächen</title>
+<meta name="claude:search" content="Interaktive Lernapp für Mathematik Klasse 8 zu Vierecken, Dreiecken und Flächen. Man übt Flächeninhalt und Umfang von Rechteck, Quadrat, Parallelogramm, Dreieck, Trapez, Drachen und Raute, zusammengesetzte Figuren, Sachaufgaben, das Haus der Vierecke und das Koordinatensystem auf drei Schwierigkeitsstufen. Mit Formelkarten, Tipps, Rechenwegen, Lernstand und einer Probearbeit im Karoheft-Look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* Layout-Idee: ein Karoheft. Kariertes Papier als Grund, weiße Blätter als Karten, Füllerblau für alles Klickbare, Textmarker-Gelb für das Wichtigste, Rot und Grün nur für falsch und richtig. */
+:root{--paper:#eef3f9;--sheet:#fff;--ink:#16233f;--muted:#56637c;--grid:#d3deec;--pen:#1c57c4;--marker:#ffe14a;--red:#bf2f1d;--green:#17804b;--redbg:#fdecea;--greenbg:#e5f5ec;
+--display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:17px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+.sheet{background:var(--sheet);border:1.5px solid var(--ink);border-radius:6px;padding:20px;box-shadow:4px 4px 0 rgba(22,35,63,.14)}
+.btn{background:var(--pen);color:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--sheet);color:var(--ink)}
+.btn.small{padding:6px 12px;min-height:38px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:default}
+.muted{color:var(--muted)}
+mark{background:var(--marker);padding:0 3px;border-radius:2px;color:inherit}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+header.top .in{max-width:860px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:18px;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:1.5px solid transparent;border-radius:6px;padding:7px 12px;cursor:pointer;font-weight:700;min-height:40px}
+nav button[aria-current="page"]{background:var(--marker);color:var(--ink)}
+nav button:focus-visible{outline-color:var(--marker)}
+</style>
+<header class="top"><div class="in">
+  <div class="brand">Mathe-Training</div>
+  <nav aria-label="Bereiche">
+    <button data-view="start">Start</button>
+    <button data-view="formeln">Formeln</button>
+    <button data-view="ueben">Üben</button>
+    <button data-view="test">Probearbeit</button>
+  </nav>
+</div></header>
+
+<style>
+main{display:flex;flex-direction:column;gap:20px;padding-top:22px}
+.hero h1{font-size:clamp(28px,6vw,42px)}
+.hero .eyebrow{font-weight:700;color:var(--pen);margin-bottom:6px}
+.hero p{max-width:62ch;margin:10px 0 16px}
+.hero .go{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+h2{font-size:22px;margin-bottom:10px}
+.matrix{width:100%;border-collapse:collapse}
+.matrix th{font-size:14px;text-align:left;padding:6px 4px;color:var(--muted);font-weight:700}
+.matrix th.c,.matrix td.c{text-align:center;width:74px}
+.matrix td{border-top:1px solid var(--grid);padding:5px 4px}
+.cell{width:62px;height:40px;border:1.5px solid var(--ink);border-radius:6px;background:var(--sheet);cursor:pointer;display:inline-flex;gap:5px;align-items:center;justify-content:center}
+.cell i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;display:block}
+.cell i.on{background:var(--green);border-color:var(--green)}
+.cell.full{background:var(--greenbg)}
+.legend{font-size:14px;color:var(--muted);margin-top:10px}
+.plan{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.plan h3{font-size:17px;margin-bottom:6px}
+.plan .day{border-left:5px solid var(--marker);padding-left:12px}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:4px 0;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:3px;accent-color:var(--pen);flex:none}
+.chk input:checked+span{text-decoration:line-through;color:var(--muted)}
+.afb{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:24px;padding:0 7px;border:1.5px solid var(--ink);border-radius:4px;font-family:var(--display);font-weight:800;font-size:14px}
+.afb.l2{background:linear-gradient(90deg,var(--marker) 50%,transparent 50%)}
+.afb.l3{background:var(--ink);color:#fff}
+</style>
+
+<style>
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.fcard{display:flex;flex-direction:column;gap:6px}
+.fcard h3{font-size:19px}
+.fcard .fx{font-family:var(--display);font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}
+.fcard .fx b{background:var(--marker);padding:0 4px;border-radius:2px}
+.fcard .note{font-size:15px;color:var(--muted)}
+.fcard.hide .fx,.fcard.hide .note{filter:blur(7px);cursor:pointer;user-select:none}
+svg.fig{width:100%;max-width:340px;height:auto;display:block}
+.fig .shape{fill:#fff6bf;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.fig .tp{fill-opacity:.5}
+.fig .lawn{fill:#e3f1e2;stroke:var(--ink);stroke-width:2}
+.fig .house{fill:#f3c9c2;stroke:var(--ink);stroke-width:1.5}
+.fig .terr{fill:#dcdfe6;stroke:var(--ink);stroke-width:1.5}
+.fig .bed{fill:#f7d98b;stroke:var(--ink);stroke-width:1.5}
+.fig .dash{stroke:var(--pen);stroke-width:1.6;stroke-dasharray:5 4}
+.fig .ra{fill:none;stroke:var(--pen);stroke-width:1.4}
+.fig .lab{font:700 12.5px var(--body);fill:var(--ink)}
+.fig .labp{font:700 12.5px var(--body);fill:var(--pen)}
+.fig .sm{font:400 11px var(--body);fill:var(--ink)}
+.fig .kl{stroke:var(--grid);stroke-width:1}
+</style>
+
+<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--sheet);border:1.5px solid var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:38px;font-size:15.5px}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.pick{display:flex;flex-direction:column;gap:10px}
+.pick .lbl{font-size:14px;font-weight:700;color:var(--muted)}
+.task{display:flex;flex-direction:column;gap:14px}
+.task .meta{display:flex;gap:8px;align-items:center;font-size:14.5px;color:var(--muted);font-weight:700;flex-wrap:wrap}
+.task .text{max-width:66ch}
+.task .text p{margin:0 0 8px}
+.figbox{overflow-x:auto}
+.parts{display:flex;flex-direction:column;gap:12px}
+.part{border-left:4px solid var(--grid);padding:2px 0 2px 12px}
+.part.ok{border-color:var(--green)}
+.part.bad{border-color:var(--red)}
+.pq{display:block;font-weight:700;margin-bottom:5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.num{width:120px;padding:8px 10px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;font-variant-numeric:tabular-nums;min-height:42px}
+input.num.co{width:70px;text-align:center}
+select{padding:8px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;min-height:42px}
+.unit{font-weight:700}
+.fb{font-size:15.5px;min-height:0;margin-top:5px}
+.part.ok .fb{color:var(--green);font-weight:700}
+.part.bad .fb{color:var(--red)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{text-align:left;background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:9px 12px;cursor:pointer;min-height:42px}
+.opt[aria-pressed="true"]{background:var(--ink);color:#fff}
+.opt.right{background:var(--greenbg);color:var(--ink);border-color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hint,.solution,.banner{border-radius:6px;padding:10px 14px;font-size:16px}
+.hint{background:#fff8cf;border:1.5px dashed var(--ink)}
+.solution{background:#eef3fb;border:1.5px solid var(--pen)}
+.solution p,.hint p{margin:0 0 4px}
+.solution .h{font-weight:700;color:var(--pen)}
+.banner.ok{background:var(--greenbg);border:1.5px solid var(--green);font-weight:700}
+svg.ks{width:100%;max-width:380px;height:auto;display:block;background:#fff;border:1.5px solid var(--ink);border-radius:6px;touch-action:manipulation}
+svg.ks.live{cursor:crosshair}
+.ks .gl{stroke:var(--grid);stroke-width:1}
+.ks .ax{stroke:var(--ink);stroke-width:1.8}
+.ks .nr{font:400 9.5px var(--body);fill:var(--muted)}
+.ks .axn{font:700 12px var(--body);fill:var(--ink)}
+.ks .pt{fill:var(--pen)}
+.ks .pt.good{fill:var(--green)}
+.ks .pt.miss{fill:var(--red)}
+.ks .pn{font:700 13px var(--body);fill:var(--ink)}
+.ks .pg{fill:rgba(255,225,74,.45);stroke:var(--ink);stroke-width:1.8}
+.testhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.timer{font-family:var(--display);font-weight:800;font-size:24px;font-variant-numeric:tabular-nums}
+.bars{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.bar{display:grid;grid-template-columns:150px 1fr 76px;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:14px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.bar .tr b{display:block;height:100%;background:var(--pen)}
+.big{font-family:var(--display);font-weight:800;font-size:44px;line-height:1}
+@media (max-width:480px){.sheet{padding:15px}.bar{grid-template-columns:104px 1fr 62px}.matrix th.c,.matrix td.c{width:60px}.cell{width:52px}}
+</style>
+
+<div class="wrap"><main id="app"></main></div>
+
+<script>
+'use strict';
+/* ---------- Helfer ---------- */
+const $=(s,e=document)=>e.querySelector(s);
+const el=(tag,attrs,html)=>{const e=document.createElement(tag);for(const k in (attrs||{})){if(k==='class')e.className=attrs[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html!=null)e.innerHTML=html;return e;};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[ri(0,a.length-1)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+const f=x=>String(r2(x)).replace('.',',');
+const eur=x=>r2(x).toFixed(2).replace('.',',');
+const mz=n=>n<0?'−'+(-n):String(n);
+const P=(n,x,y)=>`${n}(${mz(x)}|${mz(y)})`;
+const close=(a,b)=>Math.abs(a-b)<=Math.max(0.011,Math.abs(b)*0.002);
+function parseNum(s){s=String(s).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/[a-zA-Z€²³%]+.*$/,'').replace(',','.');if(s===''||s==='-')return NaN;return Number(s);}
+
+/* ---------- Speicher (nur dieses Gerät) ---------- */
+const KEY='mathe-ka2-v1';
+let store={cells:{},plan:{}};
+try{const s=localStorage.getItem(KEY);if(s){const o=JSON.parse(s);store.cells=o.cells||{};store.plan=o.plan||{};}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+
+/* ---------- Skizzen ---------- */
+function Fig(bb,o){o=o||{};const W=o.W||320,H=o.H||200,pad=o.pad||42,padX=o.padX||(o.pad?o.pad:64);
+  const xs=bb.map(p=>p[0]),ys=bb.map(p=>p[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const s=Math.min((W-2*padX)/((x1-x0)||1),(H-2*pad)/((y1-y0)||1));
+  const ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+  const T=p=>[ox+(p[0]-x0)*s,H-oy-(p[1]-y0)*s];
+  const C=T([(x0+x1)/2,(y0+y1)/2]);const n=v=>v.toFixed(1);let out='';
+  const api={
+    poly(ps,cls){out+=`<polygon class="${cls||'shape'}" points="${ps.map(p=>T(p).map(n).join(',')).join(' ')}"/>`;return api;},
+    seg(a,b,cls){const A=T(a),B=T(b);out+=`<line class="${cls||'dash'}" x1="${n(A[0])}" y1="${n(A[1])}" x2="${n(B[0])}" y2="${n(B[1])}"/>`;return api;},
+    lab(a,b,t,q){q=q||{};const A=T(a),B=T(b);const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;let nx=-(B[1]-A[1]),ny=B[0]-A[0];const L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;const R=q.ref?T(q.ref):C;let sg=((mx-R[0])*nx+(my-R[1])*ny)>=0?1:-1;const steep=Math.abs(nx)>0.5,d=steep?7:10+Math.abs(nx)*t.length*3.3;
+      out+=`<text class="${q.cls||'lab'}" x="${n(mx+nx*d*sg)}" y="${n(my+ny*d*sg+4)}" text-anchor="${steep?(nx*sg>0?'start':'end'):'middle'}">${t}</text>`;return api;},
+    ra(at,d1,d2){const Q=T(at);const u=v=>{const l=Math.hypot(v[0],v[1]);return[v[0]/l*9,-v[1]/l*9];};const a=u(d1),b=u(d2);out+=`<path class="ra" d="M${n(Q[0]+a[0])},${n(Q[1]+a[1])} L${n(Q[0]+a[0]+b[0])},${n(Q[1]+a[1]+b[1])} L${n(Q[0]+b[0])},${n(Q[1]+b[1])}"/>`;return api;},
+    txt(p,t,q){q=q||{};const Q=T(p);out+=`<text class="${q.cls||'lab'}" x="${n(Q[0]+(q.dx||0))}" y="${n(Q[1]+4+(q.dy||0))}" text-anchor="${q.anchor||'middle'}">${t}</text>`;return api;},
+    svg(){return `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="Skizze zur Aufgabe">${out}</svg>`;}
+  };return api;}
+function kaestchen(poly){const w=Math.max(...poly.map(p=>p[0])),h=Math.max(...poly.map(p=>p[1]));const c=24,m=14,W=w*c+2*m,H=h*c+2*m;let g='';
+  for(let i=0;i<=w;i++)g+=`<line class="kl" x1="${m+i*c}" y1="${m}" x2="${m+i*c}" y2="${m+h*c}"/>`;
+  for(let j=0;j<=h;j++)g+=`<line class="kl" x1="${m}" y1="${m+j*c}" x2="${m+w*c}" y2="${m+j*c}"/>`;
+  g+=`<polygon class="shape" style="fill-opacity:.75" points="${poly.map(p=>(m+p[0]*c)+','+(m+(h-p[1])*c)).join(' ')}"/>`;
+  return `<svg class="fig" viewBox="0 0 ${W} ${H}" role="img" aria-label="Figur auf Karopapier">${g}</svg>`;}
+function gridInner(o){const N=8,c=20,S=(2*N+1)*c,X=x=>S/2+x*c,Y=y=>S/2-y*c;let g='';
+  for(let i=-N;i<=N;i++)g+=`<line class="gl" x1="${X(i)}" y1="${Y(-N)}" x2="${X(i)}" y2="${Y(N)}"/><line class="gl" x1="${X(-N)}" y1="${Y(i)}" x2="${X(N)}" y2="${Y(i)}"/>`;
+  g+=`<line class="ax" x1="4" y1="${Y(0)}" x2="${S-4}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" y1="${S-4}" x2="${X(0)}" y2="4"/>`;
+  g+=`<path class="ax" fill="none" d="M${S-11},${Y(0)-5} L${S-4},${Y(0)} L${S-11},${Y(0)+5} M${X(0)-5},11 L${X(0)},4 L${X(0)+5},11"/>`;
+  g+=`<text class="axn" x="${S-10}" y="${Y(0)+18}" text-anchor="middle">x</text><text class="axn" x="${X(0)-12}" y="13" text-anchor="middle">y</text>`;
+  for(let i=-N;i<=N;i++){if(i===0)continue;g+=`<line class="ax" style="stroke-width:1" x1="${X(i)}" y1="${Y(0)-3}" x2="${X(i)}" y2="${Y(0)+3}"/><line class="ax" style="stroke-width:1" x1="${X(0)-3}" y1="${Y(i)}" x2="${X(0)+3}" y2="${Y(i)}"/>`;
+    if(i%2===0&&Math.abs(i)<N){g+=`<text class="nr" x="${X(i)}" y="${Y(0)+13}" text-anchor="middle">${mz(i)}</text><text class="nr" x="${X(0)-6}" y="${Y(i)+3}" text-anchor="end">${mz(i)}</text>`;}}
+  if(o.poly&&o.poly.length>2)g+=`<polygon class="pg" points="${o.poly.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+  (o.pts||[]).forEach(p=>{g+=`<circle class="pt ${p.cls||''}" cx="${X(p.x)}" cy="${Y(p.y)}" r="5"/>`;if(p.n)g+=`<text class="pn" x="${X(p.x)+8}" y="${Y(p.y)-7}">${p.n}</text>`;});
+  return {html:g,S:S,c:c};}
+function gridSVG(o){const g=gridInner(o);return `<svg class="ks" viewBox="0 0 ${g.S} ${g.S}" role="img" aria-label="Koordinatensystem">${g.html}</svg>`;}
+
+/* ---------- Bausteine für Aufgaben ---------- */
+const num=(q,ans,unit,o)=>Object.assign({k:'num',q:q,ans:r2(ans),unit:unit||''},o||{});
+const AU=u=>[u,u+'²'];
+function mc(q,opts,why){const order=shuffle(opts.map((_,i)=>i));return{k:'mc',q:q,opts:order.map(i=>opts[i]),c:order.indexOf(0),why:why||''};}
+const T=(topic,afb,text,fig,parts,hints,sol)=>({topic,afb,text,fig,parts,hints,sol});
+
+/* ---------- Aufgaben: Rechteck & Quadrat ---------- */
+function gRe1(){const u=pick(['cm','m','dm']);let a=pick([ri(6,18),ri(4,11)+0.5]),b=ri(2,9);if(a===b)a+=2;
+  const fig=Fig([[0,0],[a,0],[a,b],[0,b]]).poly([[0,0],[a,0],[a,b],[0,b]]).lab([0,0],[a,0],`a = ${f(a)} ${u}`).lab([a,0],[a,b],`b = ${f(b)} ${u}`).svg();
+  return T('re',1,`<p>Berechne Flächeninhalt und Umfang des Rechtecks.</p>`,fig,[
+    num('Flächeninhalt A',a*b,u+'²',{units:AU(u),traps:[[2*(a+b),'Das ist der Umfang. Für die Fläche rechnest du a · b.'],[a+b,'Du hast addiert. Fläche heißt: a · b.']]}),
+    num('Umfang u',2*(a+b),u,{units:AU(u),traps:[[a*b,'Das ist der Flächeninhalt. Der Umfang ist der Weg einmal außen herum.'],[a+b,'Das sind erst zwei Seiten. Ein Rechteck hat vier.']]})],
+    ['Fläche: A = a · b. Umfang: u = 2 · (a + b).',`A = ${f(a)} · ${f(b)} und u = 2 · (${f(a)} + ${f(b)})`],
+    [`A = a · b = ${f(a)} ${u} · ${f(b)} ${u} = ${f(a*b)} ${u}²`,`u = 2 · (a + b) = 2 · ${f(a+b)} ${u} = ${f(2*(a+b))} ${u}`]);}
+function gRe2(){const u=pick(['cm','m','mm']);const a=pick([ri(3,16),ri(1,8)+0.5,1.2]);
+  return T('re',1,`<p>Ein Quadrat hat die Seitenlänge <b>a = ${f(a)} ${u}</b>. Berechne Flächeninhalt und Umfang.</p>`,null,[
+    num('Flächeninhalt A',a*a,u+'²',{units:AU(u),traps:[[4*a,'Das ist der Umfang (4 · a). Fläche: a · a.'],[2*a,'a² heißt a · a, nicht 2 · a.']]}),
+    num('Umfang u',4*a,u,{units:AU(u),traps:[[a*a,'Das ist die Fläche. Umfang: 4 · a.'],[2*a,'Ein Quadrat hat vier gleich lange Seiten.']]})],
+    ['Quadrat: A = a · a und u = 4 · a.'],
+    [`A = a · a = ${f(a)} ${u} · ${f(a)} ${u} = ${f(a*a)} ${u}²`,`u = 4 · a = 4 · ${f(a)} ${u} = ${f(4*a)} ${u}`]);}
+function gRe3(){const a=ri(2,9),bc=pick([50,80,120,150,250,300]),b=bc/100;
+  return T('re',2,`<p>Ein Rechteck ist <b>a = ${a} m</b> lang und <b>b = ${bc} cm</b> breit. Berechne Flächeninhalt und Umfang. Achte auf die Einheiten.</p>`,null,[
+    num('Flächeninhalt A',a*b,'m²',{traps:[[a*bc,'Du hast m mit cm multipliziert. Rechne erst die cm in m um.']]}),
+    num('Umfang u',2*(a+b),'m',{traps:[[2*(a+bc),'Erst umrechnen: beide Seiten in m.']]})],
+    ['Beide Längen müssen dieselbe Einheit haben. 100 cm = 1 m.',`${bc} cm = ${f(b)} m`],
+    [`${bc} cm = ${f(b)} m`,`A = ${a} m · ${f(b)} m = ${f(a*b)} m²`,`u = 2 · (${a} m + ${f(b)} m) = ${f(2*(a+b))} m`]);}
+function gRe4(){const a=ri(4,12);let b=ri(3,9);if(b===a)b++;const u=pick(['cm','m']);
+  return T('re',2,`<p>Ein Rechteck hat den Flächeninhalt <b>A = ${a*b} ${u}²</b>. Eine Seite ist <b>a = ${a} ${u}</b> lang.</p>`,null,[
+    num('Seite b',b,u,{traps:[[a*b-a,'Nicht abziehen. Fläche = a · b, also rückwärts teilen.']]}),
+    num('Umfang u',2*(a+b),u)],
+    ['A = a · b. Setz ein, was du kennst.',`${a*b} = ${a} · b → rückwärts: b = ${a*b} : ${a}`],
+    [`A = a · b → ${a*b} = ${a} · b`,`b = ${a*b} : ${a} = ${b} ${u}`,`u = 2 · (${a} + ${b}) ${u} = ${2*(a+b)} ${u}`]);}
+function gRe5(){const a=ri(5,14);let b=ri(3,9);if(b===a)b++;const u=pick(['cm','m']),U=2*(a+b);
+  return T('re',2,`<p>Ein Rechteck hat den Umfang <b>u = ${U} ${u}</b>. Eine Seite ist <b>a = ${a} ${u}</b> lang.</p>`,null,[
+    num('Seite b',b,u,{traps:[[U/2,'Das ist a + b zusammen. Zieh noch a ab.'],[U-a,'Im Umfang steckt a zweimal. Halbiere u zuerst.'],[U-2*a,'Das sind beide b-Seiten zusammen. Teile noch durch 2.']]}),
+    num('Flächeninhalt A',a*b,u+'²')],
+    ['Der halbe Umfang ist a + b.',`${U} : 2 = ${U/2}. Davon ziehst du a = ${a} ab.`],
+    [`u : 2 = ${U/2} ${u} = a + b`,`b = ${U/2} − ${a} = ${b} ${u}`,`A = ${a} · ${b} = ${a*b} ${u}²`]);}
+function gRe6(){const a=ri(3,12),u=pick(['cm','m']);
+  return T('re',2,`<p>Ein Quadrat hat den Umfang <b>u = ${4*a} ${u}</b>.</p>`,null,[
+    num('Seitenlänge a',a,u,{traps:[[2*a,'Ein Quadrat hat vier Seiten, nicht zwei.']]}),
+    num('Flächeninhalt A',a*a,u+'²',{traps:[[4*a,'Das ist wieder der Umfang.']]})],
+    ['u = 4 · a. Rechne rückwärts.'],
+    [`a = u : 4 = ${4*a} : 4 = ${a} ${u}`,`A = a · a = ${a*a} ${u}²`]);}
+function gRe7(){const a=ri(3,8),b=a+ri(1,4);const both=pick([true,false]);
+  if(both)return T('re',3,`<p>Ein Rechteck ist ${a} cm breit und ${b} cm lang. Jetzt werden <b>beide</b> Seitenlängen verdoppelt.</p>`,null,[
+    mc('Was passiert mit Umfang und Flächeninhalt?',['Der Umfang verdoppelt sich, der Flächeninhalt vervierfacht sich.','Umfang und Flächeninhalt verdoppeln sich beide.','Umfang und Flächeninhalt vervierfachen sich beide.','Der Umfang vervierfacht sich, der Flächeninhalt verdoppelt sich.'],`Vorher: u = ${2*(a+b)} cm, A = ${a*b} cm². Nachher: u = ${4*(a+b)} cm, A = ${4*a*b} cm². In der Fläche steckt die Verdopplung zweimal: 2 · 2 = 4.`),
+    num('Neuer Flächeninhalt',4*a*b,'cm²',{traps:[[2*a*b,'Rechne nach: (2 · a) · (2 · b).']]})],
+    ['Rechne beide Rechtecke aus und vergleiche.',`Neu: ${2*a} cm und ${2*b} cm.`],
+    [`Alt: A = ${a} · ${b} = ${a*b} cm², u = ${2*(a+b)} cm`,`Neu: A = ${2*a} · ${2*b} = ${4*a*b} cm², u = ${4*(a+b)} cm`,'Umfang mal 2, Fläche mal 4.']);
+  return T('re',3,`<p>Ein Rechteck ist ${a} cm breit und ${b} cm lang. Jetzt wird <b>nur die Länge</b> verdoppelt, die Breite bleibt.</p>`,null,[
+    mc('Was passiert?',['Der Flächeninhalt verdoppelt sich, der Umfang wächst, aber nicht auf das Doppelte.','Flächeninhalt und Umfang verdoppeln sich beide.','Der Flächeninhalt vervierfacht sich.','Nur der Umfang ändert sich.'],`A: ${a} · ${2*b} = ${2*a*b} cm², also doppelt. u: ${2*(a+2*b)} cm statt ${2*(a+b)} cm. Das ist weniger als das Doppelte, weil die Breite gleich bleibt.`),
+    num('Neuer Umfang',2*(a+2*b),'cm',{traps:[[4*(a+b),'Nur eine Seite wird doppelt so lang.']]})],
+    ['Rechne beide Rechtecke aus und vergleiche.'],
+    [`Alt: A = ${a*b} cm², u = ${2*(a+b)} cm`,`Neu: A = ${a} · ${2*b} = ${2*a*b} cm², u = 2 · (${a} + ${2*b}) = ${2*(a+2*b)} cm`]);}
+function gRe8(){const U=pick([16,20,24,28,32,36,40]),s=U/4;
+  return T('re',3,`<p>Herr Brandt hat <b>${U} m Zaun</b> und will damit ein rechteckiges Gehege für seine Hühner abstecken. Die Seitenlängen sollen ganze Meter sein. Das Gehege soll möglichst groß werden.</p>`,null,[
+    num('Größtmöglicher Flächeninhalt',s*s,'m²',{traps:[[(s+1)*(s-1),'Fast. Es gibt noch ein Rechteck mit mehr Fläche.']]}),
+    mc('Welche Form hat dieses Gehege?',['Ein Quadrat','Ein langes, schmales Rechteck','Das ist egal, alle haben gleich viel Fläche','Ein Rechteck, das doppelt so lang wie breit ist'],`Bei gleichem Umfang hat das Quadrat die größte Fläche: ${s} m · ${s} m = ${s*s} m².`)],
+    [`a + b ist immer der halbe Umfang, also ${U/2} m.`,`Leg eine Tabelle an: a = 1, b = ${U/2-1} → A = ${U/2-1}; a = 2, b = ${U/2-2} → A = ${2*(U/2-2)} …`],
+    [`a + b = ${U/2} m`,`Tabelle: 1 · ${U/2-1} = ${U/2-1}; 2 · ${U/2-2} = ${2*(U/2-2)}; … ; ${s} · ${s} = ${s*s}`,`Am größten ist das Quadrat: ${s*s} m².`]);}
+function gRe9(){const a=ri(2,6),bc=pick([40,50,60,80]);
+  return T('re',3,`<p>Jonas soll den Flächeninhalt eines Rechtecks mit a = ${a} m und b = ${bc} cm berechnen. Er schreibt: <b>A = ${a} · ${bc} = ${a*bc} m²</b>.</p>`,null,[
+    mc('Was hat Jonas falsch gemacht?',['Er hat Meter mit Zentimetern multipliziert, ohne umzurechnen.','Er hätte addieren müssen.','Er hat den Umfang berechnet.','Er hätte durch 2 teilen müssen.'],`${bc} cm sind ${f(bc/100)} m. Erst danach darf man multiplizieren.`),
+    num('Richtiger Flächeninhalt',a*bc/100,'m²')],
+    ['Schau auf die Einheiten der beiden Seiten.'],
+    [`${bc} cm = ${f(bc/100)} m`,`A = ${a} m · ${f(bc/100)} m = ${f(a*bc/100)} m²`]);}
+
+/* ---------- Parallelogramm ---------- */
+const TRI=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[9,12,15],[2,5,5.4],[3,6,6.7],[2,7,7.3]];
+function paFig(g,s,h,b,u,showB){const A=[0,0],B=[g,0],C=[g+s,h],D=[s,h];const F=Fig([A,B,C,D]).poly([A,B,C,D]).seg([s,0],[s,h]).ra([s,0],[1,0],[0,1]).lab(A,B,`g = ${f(g)} ${u}`).lab([s,0],[s,h],`h = ${f(h)} ${u}`,{ref:[s-1,h/2],cls:'labp'});if(showB)F.lab(B,C,`b = ${f(b)} ${u}`);return F.svg();}
+function gPa1(){const t=pick(TRI),s=t[0],h=t[1],b=t[2],g=ri(Math.max(6,s+3),16),u=pick(['cm','m','dm']);
+  return T('pa',1,`<p>Berechne Flächeninhalt und Umfang des Parallelogramms.</p>`,paFig(g,s,h,b,u,true),[
+    num('Flächeninhalt A',g*h,u+'²',{units:AU(u),traps:[[g*b,'Du hast die schräge Seite b genommen. In die Formel gehört die Höhe h.'],[g*h/2,'Durch 2 teilst du nur beim Dreieck.']]}),
+    num('Umfang u',2*(g+b),u,{units:AU(u),traps:[[2*(g+h),'Die Höhe ist keine Außenseite. Für den Umfang brauchst du g und b.'],[g+b,'Jede Seite kommt zweimal vor.']]})],
+    ['A = g · h. Die Höhe steht senkrecht auf der Grundseite.','u = 2 · (g + b). Die Höhe gehört nicht zum Rand.'],
+    [`A = g · h = ${f(g)} ${u} · ${f(h)} ${u} = ${f(g*h)} ${u}²`,`u = 2 · (g + b) = 2 · (${f(g)} + ${f(b)}) ${u} = ${f(2*(g+b))} ${u}`]);}
+function gPa2(){const u=pick(['cm','dm','mm','m']),g=pick([8.5,9.6,12.5,14.7,7.2,ri(12,32)]),h=pick([4,5,8,12,15,25]);
+  return T('pa',1,`<p>Ein Parallelogramm hat die Grundseite <b>g = ${f(g)} ${u}</b> und die Höhe <b>h = ${f(h)} ${u}</b>. Berechne den Flächeninhalt.</p>`,null,[
+    num('Flächeninhalt A',g*h,u+'²',{units:AU(u),traps:[[g*h/2,'Durch 2 teilst du nur beim Dreieck.'],[2*(g+h),'Das wäre eine Umfangsrechnung. Fläche: g · h.']]})],
+    ['A = g · h'],[`A = g · h = ${f(g)} ${u} · ${f(h)} ${u} = ${f(g*h)} ${u}²`]);}
+function gPa3(){const g=ri(5,14),h=ri(3,9),u=pick(['cm','m']);const wantH=pick([true,false]);
+  return T('pa',2,`<p>Ein Parallelogramm hat den Flächeninhalt <b>A = ${g*h} ${u}²</b>. ${wantH?`Die Grundseite ist <b>g = ${g} ${u}</b> lang. Wie hoch ist es?`:`Die Höhe beträgt <b>h = ${h} ${u}</b>. Wie lang ist die Grundseite?`}</p>`,null,[
+    num(wantH?'Höhe h':'Grundseite g',wantH?h:g,u,{traps:[[g*h*(wantH?g:h),'Du hast multipliziert. Hier musst du rückwärts rechnen, also teilen.']]})],
+    ['A = g · h. Setz die bekannten Werte ein.',wantH?`${g*h} = ${g} · h`:`${g*h} = g · ${h}`],
+    [wantH?`${g*h} = ${g} · h → h = ${g*h} : ${g} = ${h} ${u}`:`${g*h} = g · ${h} → g = ${g*h} : ${h} = ${g} ${u}`]);}
+function gPa4(){const g=pick([2,3,4,2.5,3.5,6]),h=pick([5,8,12,15,24,30]);
+  return T('pa',2,`<p>Ein Parallelogramm hat die Grundseite <b>g = ${f(g)} dm</b> und die Höhe <b>h = ${h} cm</b>. Gib den Flächeninhalt in cm² an.</p>`,null,[
+    num('Flächeninhalt A',g*10*h,'cm²',{traps:[[g*h,'Du hast dm mit cm multipliziert. 1 dm = 10 cm.']]})],
+    ['Erst in dieselbe Einheit umrechnen: 1 dm = 10 cm.',`${f(g)} dm = ${f(g*10)} cm`],
+    [`g = ${f(g)} dm = ${f(g*10)} cm`,`A = ${f(g*10)} cm · ${h} cm = ${f(g*10*h)} cm²`]);}
+function gPa5(){const g=ri(7,15),b=ri(4,9),u=pick(['cm','m']),U=2*(g+b);
+  return T('pa',2,`<p>Ein Parallelogramm hat den Umfang <b>u = ${U} ${u}</b>. Die Grundseite ist <b>g = ${g} ${u}</b> lang. Wie lang ist die andere Seite b?</p>`,null,[
+    num('Seite b',b,u,{traps:[[U/2,'Das ist g + b. Zieh noch g ab.'],[U-g,'g kommt im Umfang zweimal vor.']]})],
+    ['u = 2 · (g + b). Der halbe Umfang ist g + b.'],[`u : 2 = ${U/2} ${u}`,`b = ${U/2} − ${g} = ${b} ${u}`]);}
+function gPa6(){const q=pick([[12,6,9,8],[18,5,10,9],[12,5,10,6],[9,8,12,6],[15,4,10,6],[14,6,12,7],[16,5,10,8],[12,10,15,8]]),g=q[0],hg=q[1],b=q[2],hb=q[3];
+  const s=Math.sqrt(b*b-hg*hg);const A=[0,0],B=[g,0],C=[g+s,hg],D=[s,hg];
+  const fig=Fig([A,B,C,D]).poly([A,B,C,D]).seg([s,0],[s,hg]).ra([s,0],[1,0],[0,1]).lab(A,B,`a = ${g} cm`).lab(B,C,`b = ${b} cm`).lab([s,0],[s,hg],`${hg} cm`,{ref:[s-1,hg/2],cls:'labp'}).svg();
+  return T('pa',3,`<p>Im Parallelogramm ist die Höhe auf die Seite a eingezeichnet. Man kann aber auch <b>b als Grundseite</b> nehmen. Wie lang ist dann die Höhe, die senkrecht auf b steht?</p>`,fig,[
+    num('Flächeninhalt A',g*hg,'cm²'),
+    num('Höhe auf b',hb,'cm',{traps:[[hg,'Die Höhe auf b ist eine andere Strecke als die Höhe auf a.']]})],
+    ['Der Flächeninhalt bleibt derselbe, egal welche Seite du als Grundseite nimmst.',`A = ${g} · ${hg} = ${g*hg}. Und auch: A = ${b} · (Höhe auf b).`],
+    [`A = a · h = ${g} cm · ${hg} cm = ${g*hg} cm²`,`${g*hg} = ${b} · h → h = ${g*hg} : ${b} = ${hb} cm`]);}
+function gPa7(){const a=pick([30,40,50]),b=pick([20,25]);
+  return T('pa',3,`<p>Lena hat einen rechteckigen Bilderrahmen gebaut, ${a} cm breit und ${b} cm hoch. Die Ecken sind locker, der Rahmen verschiebt sich zu einem schiefen Parallelogramm. Die Leisten bleiben gleich lang.</p>`,null,[
+    mc('Was ist mit dem Umfang passiert?',['Er ist gleich geblieben, weil alle vier Leisten noch gleich lang sind.','Er ist kleiner geworden.','Er ist größer geworden.','Das kann man nicht wissen.'],`Der Umfang ist die Summe der vier Seiten, und die haben sich nicht verändert: ${2*(a+b)} cm.`),
+    mc('Was ist mit dem Flächeninhalt passiert?',['Er ist kleiner geworden, weil die Höhe jetzt kürzer ist als die Seitenleiste.','Er ist gleich geblieben, weil die Seiten gleich lang sind.','Er ist größer geworden.','Er hat sich halbiert.'],`A = g · h. Die Grundseite bleibt ${a} cm, aber die Höhe ist beim schiefen Rahmen kleiner als ${b} cm. Also wird die Fläche kleiner.`)],
+    ['Umfang: Zähl, welche Strecken addiert werden.','Fläche: A = g · h. Was passiert mit der Höhe, wenn der Rahmen kippt?'],
+    ['Umfang bleibt gleich: Die vier Leisten sind unverändert.',`Fläche wird kleiner: Die Höhe ist die senkrechte Strecke. Kippt die ${b}-cm-Leiste, ist die Höhe kürzer als ${b} cm.`]);}
+
+/* ---------- Dreieck ---------- */
+function drGeom(){const p=ri(3,6),q=ri(4,9),h=ri(4,9);return{p,q,h,g:p+q,l:r1(Math.hypot(p,h)),r:r1(Math.hypot(q,h))};}
+function drFig(d,u){const A=[0,0],B=[d.g,0],C=[d.p,d.h];return Fig([A,B,C],{H:210}).poly([A,B,C]).seg([d.p,0],[d.p,d.h]).ra([d.p,0],d.p>d.q?[-1,0]:[1,0],[0,1]).lab(A,B,`${f(d.g)} ${u}`).lab(A,C,`${f(d.l)} ${u}`).lab(B,C,`${f(d.r)} ${u}`).txt([d.p,d.h*0.28],`${f(d.h)} ${u}`,{anchor:d.p>d.q?'end':'start',dx:d.p>d.q?-5:5,cls:'labp'}).svg();}
+function gDr1(){const u=pick(['cm','m','dm','mm']),g=pick([ri(4,16),4.5,7.5,6.8,3.5]),h=pick([6,8,9,10,16,24,3]);
+  return T('dr',1,`<p>Ein Dreieck hat die Grundseite <b>g = ${f(g)} ${u}</b> und die Höhe <b>h = ${f(h)} ${u}</b>. Berechne den Flächeninhalt.</p>`,null,[
+    num('Flächeninhalt A',g*h/2,u+'²',{units:AU(u),traps:[[g*h,'Du hast das Halbieren vergessen. g · h wäre ein ganzes Parallelogramm.'],[g+h,'Fläche heißt multiplizieren, dann halbieren.']]})],
+    ['A = g · h : 2'],[`A = g · h : 2 = ${f(g)} ${u} · ${f(h)} ${u} : 2 = ${f(g*h/2)} ${u}²`]);}
+function gDr2(){const d=drGeom(),u='cm';const U=r1(d.g+d.l+d.r);
+  return T('dr',1,`<p>Berechne Flächeninhalt und Umfang des Dreiecks. Die blaue Strecke ist die Höhe.</p>`,drFig(d,u),[
+    num('Flächeninhalt A',d.g*d.h/2,'cm²',{units:AU(u),traps:[[d.g*d.h,'Halbieren vergessen: A = g · h : 2.'],[d.g*d.l/2,'Du hast eine schräge Seite statt der Höhe genommen.'],[d.g*d.r/2,'Du hast eine schräge Seite statt der Höhe genommen.']]}),
+    num('Umfang u',U,'cm',{units:AU(u),traps:[[r1(U+d.h),'Die Höhe liegt innen. Sie gehört nicht zum Umfang.']]})],
+    ['Für die Fläche brauchst du nur Grundseite und Höhe.','Für den Umfang addierst du nur die drei Außenseiten.'],
+    [`A = ${f(d.g)} cm · ${f(d.h)} cm : 2 = ${f(d.g*d.h/2)} cm²`,`u = ${f(d.g)} + ${f(d.l)} + ${f(d.r)} = ${f(U)} cm`]);}
+function gDr3(){let g=ri(4,14),h=ri(3,12);if((g*h)%2)g++;const u=pick(['cm','m']),A=g*h/2;const wantH=pick([true,false]);
+  return T('dr',2,`<p>Ein Dreieck hat den Flächeninhalt <b>A = ${A} ${u}²</b>. ${wantH?`Die Grundseite ist <b>g = ${g} ${u}</b> lang. Berechne die Höhe.`:`Die Höhe ist <b>h = ${h} ${u}</b>. Berechne die Grundseite.`}</p>`,null,[
+    num(wantH?'Höhe h':'Grundseite g',wantH?h:g,u,{traps:[[(wantH?h:g)/2,'Du hast das Verdoppeln vergessen. Erst A · 2, dann teilen.']]})],
+    ['A = g · h : 2. Rückwärts: erst mal 2, dann teilen.',`${A} · 2 = ${2*A}`],
+    [`${A} = ${wantH?g+' · h':'g · '+h} : 2`,`· 2: ${2*A} = ${wantH?g+' · h':'g · '+h}`,wantH?`h = ${2*A} : ${g} = ${h} ${u}`:`g = ${2*A} : ${h} = ${g} ${u}`]);}
+function gDr4(){const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20]]),k=pick([1,1,2]),a=t[0]*k,b=t[1]*k,c=t[2]*k;
+  const fig=Fig([[0,0],[b,0],[0,a]],{H:210}).poly([[0,0],[b,0],[0,a]]).ra([0,0],[1,0],[0,1]).lab([0,0],[b,0],`${b} cm`).lab([0,0],[0,a],`${a} cm`).lab([b,0],[0,a],`${c} cm`).svg();
+  return T('dr',2,`<p>Das Dreieck hat einen rechten Winkel. Eine Höhe ist nicht extra eingezeichnet. Berechne Flächeninhalt und Umfang.</p>`,fig,[
+    num('Flächeninhalt A',a*b/2,'cm²',{traps:[[a*b,'Halbieren vergessen.'],[a*c/2,'Die lange schräge Seite ist keine Höhe.'],[b*c/2,'Die lange schräge Seite ist keine Höhe.']]}),
+    num('Umfang u',a+b+c,'cm')],
+    ['Beim rechtwinkligen Dreieck stehen zwei Seiten senkrecht aufeinander. Eine ist die Grundseite, die andere die Höhe.',`g = ${b} cm, h = ${a} cm`],
+    [`A = ${b} cm · ${a} cm : 2 = ${a*b/2} cm²`,`u = ${a} + ${b} + ${c} = ${a+b+c} cm`]);}
+function gDr5(){const g=pick([1.2,1.5,0.8,2.4]),h=pick([45,60,35,50]);
+  return T('dr',2,`<p>Ein dreieckiges Verkehrsschild hat die Grundseite <b>g = ${f(g)} m</b> und die Höhe <b>h = ${h} cm</b>. Gib den Flächeninhalt in cm² an.</p>`,null,[
+    num('Flächeninhalt A',g*100*h/2,'cm²',{traps:[[g*h/2,'Erst m in cm umrechnen: 1 m = 100 cm.'],[g*100*h,'Halbieren vergessen.']]})],
+    ['Erst umrechnen: 1 m = 100 cm.',`g = ${f(g*100)} cm`],
+    [`g = ${f(g)} m = ${f(g*100)} cm`,`A = ${f(g*100)} cm · ${h} cm : 2 = ${f(g*100*h/2)} cm²`]);}
+function gDr6(){const g=ri(5,8),h=ri(3,5);
+  const fig=Fig([[0,0],[g+5,0],[g+5,h]],{H:170}).seg([-1,h],[g+5,h]).poly([[0,0],[g,0],[2,h]],'shape tp').poly([[0,0],[g,0],[g+4,h]],'shape tp').txt([1.6,h+0.6],'①').txt([g+4,h+0.6],'②').lab([0,0],[g,0],`g = ${g} cm`).svg();
+  return T('dr',3,`<p>Zwei Dreiecke stehen auf derselben Grundseite g = ${g} cm. Ihre Spitzen liegen beide auf der gestrichelten Linie, die parallel zur Grundseite verläuft, im Abstand ${h} cm.</p>`,fig,[
+    mc('Welches Dreieck hat den größeren Flächeninhalt?',['Beide sind gleich groß, weil Grundseite und Höhe gleich sind.','Dreieck ②, weil es längere Seiten hat.','Dreieck ①, weil es kompakter ist.','Das lässt sich ohne die Seitenlängen nicht sagen.'],`Für die Fläche zählen nur g und h. Beide haben g = ${g} cm und h = ${h} cm.`),
+    num('Flächeninhalt von Dreieck ②',g*h/2,'cm²')],
+    ['Welche Größen stehen in der Flächenformel?','Die Höhe ist der senkrechte Abstand der Spitze von der Grundseite. Sie darf auch außerhalb des Dreiecks liegen.'],
+    [`A = g · h : 2 = ${g} cm · ${h} cm : 2 = ${f(g*h/2)} cm² für beide Dreiecke.`]);}
+function gDr7(){const fig=drFig({p:5,q:9,h:12,g:14,l:13,r:15},'cm');
+  return T('dr',3,`<p>Mia rechnet für dieses Dreieck: <b>A = 14 · 13 : 2 = 91 cm²</b>.</p>`,fig,[
+    mc('Was ist ihr Fehler?',['Sie hat eine schräge Seite statt der Höhe eingesetzt.','Sie hätte nicht durch 2 teilen dürfen.','Sie hat die falsche Grundseite genommen.','Sie hat sich verrechnet, der Ansatz stimmt.'],'In die Formel gehört die Höhe, also die senkrechte Strecke: 12 cm.'),
+    num('Richtiger Flächeninhalt',84,'cm²')],
+    ['Welche Strecke steht senkrecht auf der Grundseite?'],['A = 14 cm · 12 cm : 2 = 84 cm²']);}
+function gDr8(){const h=pick([4,5,6,7,8,9]);
+  return T('dr',3,`<p>Ein Dreieck hat den Flächeninhalt <b>A = ${h*h} cm²</b>. Seine Grundseite ist <b>doppelt so lang</b> wie seine Höhe. Wie lang sind Höhe und Grundseite?</p>`,null,[
+    num('Höhe h',h,'cm'),num('Grundseite g',2*h,'cm')],
+    ['Probiere: Wähle eine Höhe, verdopple sie für g und rechne die Fläche aus.',`Mit g = 2 · h wird aus A = g · h : 2 einfach A = h · h.`],
+    [`g = 2 · h, also A = 2 · h · h : 2 = h · h`,`h · h = ${h*h} → h = ${h} cm`,`g = 2 · ${h} = ${2*h} cm. Probe: ${2*h} · ${h} : 2 = ${h*h} ✓`]);}
+
+/* ---------- Trapez ---------- */
+function trGeom(right){const c=ri(3,7),h=ri(3,7),x1=right?0:ri(1,4),x2=ri(2,5);return{c,h,x1,x2,a:c+x1+x2,d:right?h:r1(Math.hypot(x1,h)),b:r1(Math.hypot(x2,h))};}
+function trFig(t,u,o){o=o||{};const A=[0,0],B=[t.a,0],C=[t.x1+t.c,t.h],D=[t.x1,t.h];const F=Fig([A,B,C,D]).poly([A,B,C,D]);
+  if(t.x1===0){F.ra(A,[1,0],[0,1]).ra(D,[1,0],[0,-1]);}else{F.seg([t.x1,0],[t.x1,t.h]).ra([t.x1,0],[1,0],[0,1]);}
+  F.lab(A,B,o.a||`a = ${f(t.a)} ${u}`).lab(D,C,o.c||`c = ${f(t.c)} ${u}`);
+  if(!o.noSides){F.lab(B,C,`b = ${f(t.b)} ${u}`);if(t.x1>0)F.lab(A,D,`d = ${f(t.d)} ${u}`);}
+  if(t.x1===0)F.lab(A,D,o.h||`${o.noSides?'h':'d'} = ${f(t.h)} ${u}`);else F.lab([t.x1,0],[t.x1,t.h],o.h||`h = ${f(t.h)} ${u}`,{ref:[t.x1-1,t.h/2],cls:'labp'});
+  return F.svg();}
+function gTr1(){const t=trGeom(false),u='cm',A=(t.a+t.c)*t.h/2,U=r1(t.a+t.b+t.c+t.d);
+  return T('tr',1,`<p>Berechne Flächeninhalt und Umfang des Trapezes.</p>`,trFig(t,u),[
+    num('Flächeninhalt A',A,'cm²',{units:AU(u),traps:[[(t.a+t.c)*t.h,'Halbieren vergessen: (a + c) · h : 2.'],[t.a*t.h,'Beim Trapez brauchst du beide parallelen Seiten: a + c.'],[(t.a+t.c)*t.b/2,'Du hast eine schräge Seite statt der Höhe genommen.']]}),
+    num('Umfang u',U,'cm',{units:AU(u),traps:[[r1(U+t.h),'Die Höhe liegt innen und zählt nicht zum Umfang.']]})],
+    ['A = (a + c) · h : 2. a und c sind die beiden parallelen Seiten.','Umfang: alle vier Außenseiten addieren.'],
+    [`A = (${f(t.a)} + ${f(t.c)}) cm · ${f(t.h)} cm : 2 = ${f(t.a+t.c)} · ${f(t.h)} : 2 = ${f(A)} cm²`,`u = ${f(t.a)} + ${f(t.b)} + ${f(t.c)} + ${f(t.d)} = ${f(U)} cm`]);}
+function gTr2(){const t=trGeom(true),u='m',A=(t.a+t.c)*t.h/2,U=r1(t.a+t.b+t.c+t.d);
+  return T('tr',1,`<p>Das Trapez hat zwei rechte Winkel. Berechne Flächeninhalt und Umfang.</p>`,trFig(t,u),[
+    num('Flächeninhalt A',A,'m²',{units:AU(u),traps:[[(t.a+t.c)*t.h,'Halbieren vergessen.'],[(t.a+t.c)*t.b/2,'b ist schräg. Die Höhe ist hier die Seite d.']]}),
+    num('Umfang u',U,'m',{units:AU(u)})],
+    ['Die Seite d steht senkrecht auf a und c. Sie ist gleichzeitig die Höhe.','A = (a + c) · h : 2'],
+    [`h = d = ${f(t.h)} m`,`A = (${f(t.a)} + ${f(t.c)}) · ${f(t.h)} : 2 = ${f(A)} m²`,`u = ${f(t.a)} + ${f(t.b)} + ${f(t.c)} + ${f(t.d)} = ${f(U)} m`]);}
+function gTr3(){let a=ri(7,14),c=ri(3,6),h=ri(3,8);if(((a+c)*h)%2)a++;const A=(a+c)*h/2,u=pick(['cm','m']);
+  return T('tr',2,`<p>Ein Trapez hat den Flächeninhalt <b>A = ${A} ${u}²</b>. Die parallelen Seiten sind <b>a = ${a} ${u}</b> und <b>c = ${c} ${u}</b> lang. Berechne die Höhe.</p>`,null,[
+    num('Höhe h',h,u,{traps:[[h/2,'Erst A verdoppeln, dann durch (a + c) teilen.']]})],
+    ['A = (a + c) · h : 2. Rechne zuerst a + c aus.',`${A} = ${a+c} · h : 2 → erst · 2`],
+    [`a + c = ${a+c}`,`${A} · 2 = ${2*A} = ${a+c} · h`,`h = ${2*A} : ${a+c} = ${h} ${u}`]);}
+function gTr4(){const a=ri(8,14),c=ri(3,7),h=pick([4,6,8]),A=(a+c)*h/2,u=pick(['cm','m']);
+  return T('tr',2,`<p>Ein Trapez hat den Flächeninhalt <b>A = ${A} ${u}²</b> und die Höhe <b>h = ${h} ${u}</b>. Die längere parallele Seite ist <b>a = ${a} ${u}</b>. Wie lang ist die Seite c?</p>`,null,[
+    num('Seite c',c,u,{traps:[[a+c,'Das ist a + c zusammen. Zieh noch a ab.']]})],
+    ['Rechne rückwärts: erst · 2, dann : h. Dann hast du a + c.',`${A} · 2 : ${h} = ${a+c}`],
+    [`${A} · 2 = ${2*A}`,`${2*A} : ${h} = ${a+c} = a + c`,`c = ${a+c} − ${a} = ${c} ${u}`]);}
+function gTr5(){const c=pick([4,5,6,8]),h=pick([4,6,8]),A=3*c*h/2;
+  return T('tr',3,`<p>Ein Trapez hat den Flächeninhalt <b>A = ${A} cm²</b> und die Höhe <b>h = ${h} cm</b>. Die Seite a ist <b>doppelt so lang</b> wie die parallele Seite c. Wie lang sind beide?</p>`,null,[
+    num('Seite c',c,'cm'),num('Seite a',2*c,'cm')],
+    ['Rechne zuerst rückwärts aus, wie groß a + c zusammen ist.',`a + c = ${3*c}. Und a = 2 · c. Wie teilst du ${3*c} in drei gleiche Teile?`],
+    [`${A} · 2 : ${h} = ${3*c} = a + c`,`a = 2 · c, also 3 · c = ${3*c} → c = ${c} cm`,`a = ${2*c} cm. Probe: (${2*c} + ${c}) · ${h} : 2 = ${A} ✓`]);}
+function gTr6(){const c=pick([4,6,8]),x=pick([2,3]),h=pick([4,6]),a=c+2*x;const t={c,h,x1:x,x2:x,a,b:0,d:0};
+  const A=[0,0],B=[a,0],C=[x+c,h],D=[x,h];const fig=Fig([A,B,C,D]).poly([A,B,C,D]).seg([x,0],[x,h]).seg([x+c,0],[x+c,h]).lab(A,B,`a = ${a} cm`).lab(D,C,`c = ${c} cm`).lab([x,0],[x,h],`h = ${h} cm`,{ref:[x-1,h/2],cls:'labp'}).svg();
+  return T('tr',3,`<p>Das Trapez ist symmetrisch. Es wurde in ein Rechteck und zwei gleich große Dreiecke zerlegt. Prüfe damit die Trapezformel.</p>`,fig,[
+    num('Flächeninhalt des Rechtecks',c*h,'cm²'),
+    num('Flächeninhalt eines Dreiecks',x*h/2,'cm²',{traps:[[x*h,'Halbieren vergessen.'],[(a-c)*h/2,'Die Grundseite eines Dreiecks ist nur die Hälfte von a − c.']]}),
+    num('Flächeninhalt des ganzen Trapezes',(a+c)*h/2,'cm²'),
+    {k:'self',q:'Schreib in dein Heft: Warum liefert die Formel (a + c) · h : 2 dasselbe Ergebnis?',model:`Formel: (${a} + ${c}) · ${h} : 2 = ${(a+c)*h/2} cm². Zerlegung: ${c*h} + 2 · ${f(x*h/2)} = ${(a+c)*h/2} cm². Beides passt, weil man die zwei Dreiecke zu einem Rechteck zusammenschieben kann. So entsteht ein Rechteck mit der Höhe h und der Breite (a + c) : 2, also dem Mittelwert der beiden parallelen Seiten.`}],
+    [`Jedes Dreieck hat die Grundseite (a − c) : 2 = ${x} cm.`],
+    [`Rechteck: ${c} · ${h} = ${c*h} cm²`,`Dreieck: ${x} · ${h} : 2 = ${f(x*h/2)} cm²`,`Zusammen: ${c*h} + 2 · ${f(x*h/2)} = ${(a+c)*h/2} cm²`,`Formel: (${a} + ${c}) · ${h} : 2 = ${(a+c)*h/2} cm² ✓`]);}
+
+/* ---------- Drachen & Raute ---------- */
+function dkFig(p,q,w,la,lb,le,lf){const To=[0,p],R=[w,0],Bo=[0,-q],L=[-w,0];const F=Fig([To,R,Bo,L],{H:240,pad:40,padX:78}).poly([To,R,Bo,L]).seg(To,Bo).seg(L,R).ra([0,0],[1,0],[0,1]);
+  if(la)F.lab(To,R,la);if(lb)F.lab(R,Bo,lb);
+  F.txt(Bo,le,{dy:15,cls:'labp'}).txt(L,lf,{anchor:'end',dx:-6,cls:'labp'});return F.svg();}
+function gDk1(){const u=pick(['cm','dm','m']),e=pick([8,10,12,14,7.5,9]),ff=pick([4,6,5,3]);const kind=pick(['Drachen','Raute']);
+  return T('dk',1,`<p>${kind==='Drachen'?'Ein Drachen':'Eine Raute'} hat die Diagonalen <b>e = ${f(e)} ${u}</b> und <b>f = ${f(ff)} ${u}</b>. Berechne den Flächeninhalt.</p>`,null,[
+    num('Flächeninhalt A',e*ff/2,u+'²',{units:AU(u),traps:[[e*ff,'Halbieren vergessen. e · f wäre das Rechteck außen herum.'],[2*(e+ff),'Das ist eine Umfangsrechnung für ein Rechteck. Hier: e · f : 2.']]})],
+    ['A = e · f : 2. e und f sind die Diagonalen.'],[`A = e · f : 2 = ${f(e)} ${u} · ${f(ff)} ${u} : 2 = ${f(e*ff/2)} ${u}²`]);}
+function gDk2(){const t=pick([[6,8,5],[10,24,13],[12,16,10],[16,30,17],[18,24,15]]),e=t[1],ff=t[0],a=t[2];
+  return T('dk',1,`<p>Berechne Flächeninhalt und Umfang der Raute. Die blauen Strecken sind die Diagonalen.</p>`,dkFig(e/2,e/2,ff/2,`a = ${a} cm`,null,`e = ${e} cm`,`f = ${ff} cm`),[
+    num('Flächeninhalt A',e*ff/2,'cm²',{units:AU('cm'),traps:[[e*ff,'Halbieren vergessen.'],[a*a,'a · a gilt nur beim Quadrat. Nimm die Diagonalen.']]}),
+    num('Umfang u',4*a,'cm',{units:AU('cm'),traps:[[2*(e+ff),'Die Diagonalen liegen innen. Der Rand besteht aus vier Seiten a.']]})],
+    ['A = e · f : 2','Bei der Raute sind alle vier Seiten gleich lang: u = 4 · a.'],
+    [`A = ${e} cm · ${ff} cm : 2 = ${e*ff/2} cm²`,`u = 4 · ${a} cm = ${4*a} cm`]);}
+function gDk3(){const w=pick([3,4,5]),p=ri(2,4),q=ri(6,9),a=r1(Math.hypot(p,w)),b=r1(Math.hypot(q,w)),e=p+q,ff=2*w,U=r1(2*(a+b));
+  return T('dk',1,`<p>Berechne Flächeninhalt und Umfang des Drachens.</p>`,dkFig(p,q,w,`a = ${f(a)} cm`,`b = ${f(b)} cm`,`e = ${e} cm`,`f = ${ff} cm`),[
+    num('Flächeninhalt A',e*ff/2,'cm²',{units:AU('cm'),traps:[[e*ff,'Halbieren vergessen.'],[r2(a*b),'Die Seiten a und b brauchst du für den Umfang. Fläche: Diagonalen.']]}),
+    num('Umfang u',U,'cm',{units:AU('cm'),traps:[[r1(a+b),'Jede Seite gibt es zweimal.']]})],
+    ['Fläche mit den Diagonalen: A = e · f : 2','Ein Drachen hat zwei Paare gleich langer Seiten: u = 2 · (a + b).'],
+    [`A = ${e} cm · ${ff} cm : 2 = ${e*ff/2} cm²`,`u = 2 · (${f(a)} + ${f(b)}) cm = ${f(U)} cm`]);}
+function gDk4(){const e=pick([8,10,12,14,16]),ff=pick([5,6,7,9]),A=e*ff/2,u=pick(['cm','dm']);
+  return T('dk',2,`<p>Ein Drachen hat den Flächeninhalt <b>A = ${f(A)} ${u}²</b>. Eine Diagonale ist <b>e = ${e} ${u}</b> lang. Wie lang ist die andere Diagonale?</p>`,null,[
+    num('Diagonale f',ff,u,{traps:[[ff/2,'Erst A verdoppeln, dann durch e teilen.']]})],
+    ['A = e · f : 2. Rückwärts: erst · 2, dann : e.'],[`${f(A)} · 2 = ${e*ff}`,`f = ${e*ff} : ${e} = ${ff} ${u}`]);}
+function gDk5(){const t=pick([[6,8,5],[10,24,13],[12,16,10],[16,30,17]]),a=t[2];
+  return T('dk',2,`<p>Eine Raute hat den Umfang <b>u = ${4*a} cm</b>. Ihre Diagonalen sind <b>${t[0]} cm</b> und <b>${t[1]} cm</b> lang.</p>`,null,[
+    num('Seitenlänge a',a,'cm',{traps:[[2*a,'Eine Raute hat vier gleich lange Seiten.']]}),
+    num('Flächeninhalt A',t[0]*t[1]/2,'cm²',{traps:[[a*a,'a · a gilt nur beim Quadrat.'],[t[0]*t[1],'Halbieren vergessen.']]})],
+    ['u = 4 · a','A = e · f : 2'],[`a = ${4*a} : 4 = ${a} cm`,`A = ${t[0]} · ${t[1]} : 2 = ${t[0]*t[1]/2} cm²`]);}
+function gDk6(){const e=pick([80,90,100,120]),ff=pick([50,60,70]);
+  return T('dk',2,`<p>Ayla baut einen Papierdrachen. Sie kreuzt zwei Holzleisten, eine <b>${e} cm</b> und eine <b>${ff} cm</b> lang, senkrecht übereinander. Die Leisten sind die Diagonalen des Drachens.</p>`,null,[
+    num('Wie viel Holzleiste braucht sie insgesamt?',e+ff,'cm'),
+    num('Wie viel Papier braucht sie mindestens?',e*ff/2,'cm²',{traps:[[e*ff,'Das wäre ein ganzes Rechteck. Der Drachen ist halb so groß.']]})],
+    ['Die Leisten sind e und f.','A = e · f : 2'],[`Leisten: ${e} + ${ff} = ${e+ff} cm`,`Papier: ${e} · ${ff} : 2 = ${e*ff/2} cm²`]);}
+function gDk7(){const e=pick([60,80,90]),ff=pick([40,50]);
+  return T('dk',3,`<p>Aus einem rechteckigen Bogen Papier, <b>${e} cm</b> lang und <b>${ff} cm</b> breit, wird der größtmögliche Drachen ausgeschnitten. Seine Ecken liegen auf den vier Seiten des Bogens.</p>`,null,[
+    num('Wie viel Papier bleibt als Abfall übrig?',e*ff/2,'cm²',{traps:[[e*ff,'Das ist der ganze Bogen.']]}),
+    mc('Welcher Anteil des Bogens ist Abfall?',['Die Hälfte','Ein Viertel','Ein Drittel','Das hängt von den Maßen ab'],'Rechteck: e · f. Drachen: e · f : 2. Der Drachen ist immer halb so groß wie das Rechteck um ihn herum.')],
+    ['Die Diagonalen des Drachens sind so lang wie die Seiten des Bogens.','Vergleiche die Formeln: Rechteck e · f, Drachen e · f : 2.'],
+    [`Bogen: ${e} · ${ff} = ${e*ff} cm²`,`Drachen: ${e} · ${ff} : 2 = ${e*ff/2} cm²`,`Abfall: ${e*ff} − ${e*ff/2} = ${e*ff/2} cm²`]);}
+function gDk8(){const d=pick([6,8,10,12]);
+  return T('dk',3,`<p>Von einem Quadrat kennst du nur die Länge der Diagonalen: beide sind <b>${d} cm</b> lang. Die Seitenlänge kennst du nicht.</p>`,null,[
+    mc('Darf man hier die Formel A = e · f : 2 benutzen?',['Ja, denn ein Quadrat ist auch eine Raute und ein Drachen. Seine Diagonalen stehen senkrecht aufeinander.','Nein, die Formel gilt nur für Drachen.','Nein, beim Quadrat braucht man immer die Seitenlänge.','Ja, aber nur wenn man zusätzlich a kennt.'],'Im Haus der Vierecke steht das Quadrat ganz oben. Es hat alle Eigenschaften von Raute und Drachen.'),
+    num('Flächeninhalt des Quadrats',d*d/2,'cm²',{traps:[[d*d,'Das wäre a · a. Aber d ist die Diagonale, nicht die Seite.']]})],
+    ['Schau ins Haus der Vierecke: Welche Vierecke haben Diagonalen, die senkrecht aufeinander stehen?'],
+    [`A = e · f : 2 = ${d} cm · ${d} cm : 2 = ${d*d/2} cm²`]);}
+
+/* ---------- Haus der Vierecke ---------- */
+const HV=[
+ [1,'Vier gleich lange Seiten. Gegenüberliegende Winkel sind gleich groß, aber es müssen keine rechten Winkel sein. Welches Viereck ist das?',['Raute','Rechteck','Drachen','Trapez'],'Vier gleich lange Seiten ohne die Bedingung „rechte Winkel“: Das ist die Raute.'],
+ [1,'Mindestens ein Paar paralleler Seiten. Mehr wird nicht verlangt. Welches Viereck ist das?',['Trapez','Parallelogramm','Drachen','Raute'],'Ein Paar paralleler Seiten reicht für ein Trapez.'],
+ [1,'Zwei Paare gleich langer Nachbarseiten. Eine Diagonale ist Symmetrieachse. Welches Viereck ist das?',['Drachen','Parallelogramm','Trapez','Rechteck'],'Gleich lange Nachbarseiten und eine Symmetrieachse durch zwei Ecken: Drachen.'],
+ [1,'Wie viele Symmetrieachsen hat ein Quadrat?',['4','2','1','0'],'Zwei Achsen durch die Seitenmitten und zwei Diagonalen.'],
+ [1,'Gegenüberliegende Seiten sind parallel und gleich lang. Rechte Winkel sind nicht nötig. Welches Viereck ist das?',['Parallelogramm','Drachen','Trapez','Quadrat'],'Zwei Paare paralleler Seiten: Parallelogramm.'],
+ [1,'Wie viele Symmetrieachsen hat ein Rechteck, das kein Quadrat ist?',['2','4','1','0'],'Nur die beiden Achsen durch die Seitenmitten. Die Diagonalen sind beim Rechteck keine Symmetrieachsen.'],
+ [2,'Welche Aussage stimmt?',['Jedes Quadrat ist ein Rechteck.','Jedes Rechteck ist ein Quadrat.','Jede Raute ist ein Quadrat.','Jedes Trapez ist ein Parallelogramm.'],'Ein Quadrat hat vier rechte Winkel, also alles, was ein Rechteck braucht. Umgekehrt gilt das nicht.'],
+ [2,'Ein Viereck hat vier rechte Winkel. Was weißt du sicher?',['Es ist ein Rechteck. Ob es auch ein Quadrat ist, weiß man nicht.','Es ist ein Quadrat.','Es ist eine Raute.','Es ist ein Drachen.'],'Vier rechte Winkel machen ein Rechteck. Für ein Quadrat müssten zusätzlich alle Seiten gleich lang sein.'],
+ [2,'In welchem dieser Vierecke halbieren sich die Diagonalen nicht immer gegenseitig?',['Drachen','Raute','Rechteck','Parallelogramm'],'Im Drachen wird nur eine Diagonale halbiert. In jedem Parallelogramm, also auch in Raute und Rechteck, halbieren sich beide.'],
+ [2,'Jede Raute ist auch …',['ein Parallelogramm und ein Drachen.','ein Rechteck.','ein Quadrat.','nur ein Drachen, aber kein Parallelogramm.'],'Die Raute hat parallele Gegenseiten (Parallelogramm) und gleich lange Nachbarseiten (Drachen).'],
+ [2,'Wie viele Symmetrieachsen hat ein Parallelogramm, das weder Rechteck noch Raute ist?',['0','1','2','4'],'Es ist nur punktsymmetrisch. Eine Spiegelachse gibt es nicht.'],
+ [2,'In welchen Vierecken stehen die Diagonalen immer senkrecht aufeinander?',['Drachen, Raute und Quadrat','Rechteck und Quadrat','Parallelogramm und Trapez','In allen Vierecken'],'Deshalb gilt für genau diese drei die Formel A = e · f : 2.'],
+ [3,'Lena behauptet: „Ein Parallelogramm mit einem rechten Winkel ist immer ein Rechteck.“ Stimmt das?',['Ja. Gegenüberliegende Winkel sind gleich groß und Nachbarwinkel ergänzen sich zu 180°. Also sind alle vier Winkel 90°.','Nein, es könnte auch eine Raute sein.','Nein, dafür braucht man vier gleich lange Seiten.','Ja, aber nur wenn es auch ein Quadrat ist.'],'Ein rechter Winkel zieht die anderen drei nach: gegenüber 90°, daneben 180° − 90° = 90°.'],
+ [3,'Tom behauptet: „Ein Viereck mit vier gleich langen Seiten ist immer ein Quadrat.“ Stimmt das?',['Nein. Eine Raute hat vier gleich lange Seiten, aber nicht unbedingt rechte Winkel.','Ja, gleich lange Seiten erzwingen rechte Winkel.','Nein, es ist dann immer ein Rechteck.','Ja, denn es gibt kein anderes Viereck mit vier gleich langen Seiten.'],'Die Raute ist das Gegenbeispiel. Ein einziges Gegenbeispiel reicht, um eine „immer“-Aussage zu widerlegen.'],
+ [3,'Ein Viereck ist gleichzeitig ein Rechteck und eine Raute. Was ist es?',['Ein Quadrat','Ein Drachen, aber kein Quadrat','Ein Trapez, aber kein Parallelogramm','Das gibt es nicht'],'Vier rechte Winkel (Rechteck) und vier gleich lange Seiten (Raute) zusammen ergeben das Quadrat.'],
+ [3,'Bei einem Drachen sind zufällig alle vier Seiten gleich lang. Welche Bezeichnung passt jetzt am genauesten?',['Raute','Rechteck','Trapez','Parallelogramm ohne weitere Besonderheit'],'Ein Drachen mit vier gleich langen Seiten ist eine Raute. Ob es sogar ein Quadrat ist, hängt von den Winkeln ab.'],
+ [3,'Warum steht das Quadrat im Haus der Vierecke ganz oben?',['Weil es die Eigenschaften aller anderen Vierecke im Haus gleichzeitig hat.','Weil es die größte Fläche hat.','Weil es als erstes entdeckt wurde.','Weil es die wenigsten Eigenschaften hat.'],'Je weiter oben, desto mehr Eigenschaften. Das Quadrat ist Rechteck, Raute, Parallelogramm, Drachen und Trapez zugleich.']
+];
+const gHv=row=>()=>T('hv',row[0],'',null,[mc(row[1],row[2],row[3])],['Geh die Eigenschaften einzeln durch: Seiten, Winkel, Parallelen, Diagonalen, Symmetrie.'],[row[3]]);
+
+/* ---------- Zusammengesetzte Figuren ---------- */
+function lFig(W,H,w,h,u,split){const ps=[[0,0],[W,0],[W,H-h],[W-w,H-h],[W-w,H],[0,H]];const F=Fig(ps,{H:210}).poly(ps);
+  if(split){F.seg([0,H-h],[W-w,H-h]).lab([0,0],[W,0],`${W} ${u}`).lab([W,0],[W,H-h],`${H-h} ${u}`).lab([0,H],[W-w,H],`${W-w} ${u}`).lab([W-w,H-h],[W-w,H],`${h} ${u}`,{ref:[W-w-1,H]});}
+  else{F.lab([0,0],[W,0],`${W} ${u}`).lab([0,0],[0,H],`${H} ${u}`).lab([W-w,H-h],[W,H-h],`${w} ${u}`,{ref:[W-w/2,H-h+1]}).lab([W-w,H-h],[W-w,H],`${h} ${u}`,{ref:[W-w+1,H]});}
+  return F.svg();}
+function gZf1(){const W=ri(8,12),H=ri(6,8),w=ri(3,5),h=ri(2,3);
+  return T('zf',1,`<p>Die Figur wurde mit der gestrichelten Linie schon in zwei Rechtecke zerlegt. Berechne den gesamten Flächeninhalt.</p>`,lFig(W,H,w,h,'cm',true),[
+    num('Unteres Rechteck',W*(H-h),'cm²'),num('Oberes Rechteck',(W-w)*h,'cm²'),num('Ganze Figur',W*(H-h)+(W-w)*h,'cm²')],
+    ['Rechne jedes Rechteck einzeln aus und addiere.'],
+    [`Unten: ${W} · ${H-h} = ${W*(H-h)} cm²`,`Oben: ${W-w} · ${h} = ${(W-w)*h} cm²`,`Zusammen: ${W*(H-h)+(W-w)*h} cm²`]);}
+function gZf2(){const W=ri(8,12),H=ri(6,8),w=ri(3,5),h=ri(2,3);
+  return T('zf',1,`<p>Von einem Rechteck fehlt oben rechts eine Ecke.</p>`,lFig(W,H,w,h,'cm',false),[
+    mc('Welche Rechnung gehört zur Ergänzungsmethode?',[`${W} · ${H} − ${w} · ${h}`,`${W} · ${H} + ${w} · ${h}`,`${W} · ${H-h} + ${W-w} · ${h}`,`2 · (${W} + ${H})`],'Ergänzen heißt: erst das volle Rechteck rechnen, dann das abziehen, was fehlt. (Die dritte Rechnung stimmt auch, ist aber die Zerlegungsmethode.)'),
+    num('Flächeninhalt der Figur',W*H-w*h,'cm²')],
+    ['Ergänzen: Denk dir die fehlende Ecke dazu.'],[`Volles Rechteck: ${W} · ${H} = ${W*H} cm²`,`Fehlende Ecke: ${w} · ${h} = ${w*h} cm²`,`Figur: ${W*H} − ${w*h} = ${W*H-w*h} cm²`]);}
+function gZf3(){const W=ri(9,14),H=ri(6,9),w=ri(3,5),h=ri(2,4),u=pick(['cm','m']);
+  return T('zf',2,`<p>Berechne Flächeninhalt und Umfang der Figur. Alle Ecken sind rechte Winkel.</p>`,lFig(W,H,w,h,u,false),[
+    num('Flächeninhalt A',W*H-w*h,u+'²',{traps:[[W*H,'Die fehlende Ecke musst du noch abziehen.']]}),
+    num('Umfang u',2*(W+H),u,{traps:[[2*(W+H)-w-h,'Die beiden Strecken an der Einkerbung gehören auch zum Rand.'],[2*(W+H)+w+h,'Zähl die Randstücke einzeln nach: Es sind sechs.']]})],
+    ['Fläche: volles Rechteck minus fehlende Ecke, oder in zwei Rechtecke zerlegen.',`Umfang: Schreib alle sechs Randstücke auf. Oben fehlt dir die Länge ${W} − ${w}, rechts ${H} − ${h}.`],
+    [`A = ${W} · ${H} − ${w} · ${h} = ${W*H} − ${w*h} = ${W*H-w*h} ${u}²`,`u = ${W} + ${H-h} + ${w} + ${h} + ${W-w} + ${H} = ${2*(W+H)} ${u}`,'Der Umfang ist so groß wie beim vollen Rechteck: Die Einkerbung verschiebt die Randstücke nur.']);}
+function gZf4(){const b=pick([6,8,10]),h1=ri(4,6),h2=pick([3,4,5]),u=pick(['m','cm']);const ps=[[0,0],[b,0],[b,h1],[b/2,h1+h2],[0,h1]];
+  const fig=Fig(ps,{H:230}).poly(ps).seg([0,h1],[b,h1]).seg([b/2,h1],[b/2,h1+h2]).ra([b/2,h1],[1,0],[0,1]).lab([0,0],[b,0],`${b} ${u}`).lab([b,0],[b,h1],`${h1} ${u}`).txt([b/2,h1+h2*0.4],`${h2} ${u}`,{anchor:'start',dx:5,cls:'labp'}).svg();
+  return T('zf',2,`<p>Die Figur sieht aus wie eine Hauswand mit Giebel. Zerlege sie und berechne den Flächeninhalt.</p>`,fig,[
+    num('Flächeninhalt A',b*h1+b*h2/2,u+'²',{traps:[[b*h1+b*h2,'Beim Dreieck das Halbieren vergessen.'],[b*(h1+h2),'Der Giebel ist ein Dreieck, kein Rechteck.']]})],
+    ['Zerlege in ein Rechteck und ein Dreieck.',`Das Dreieck hat die Grundseite ${b} ${u} und die Höhe ${h2} ${u}.`],
+    [`Rechteck: ${b} · ${h1} = ${b*h1} ${u}²`,`Dreieck: ${b} · ${h2} : 2 = ${f(b*h2/2)} ${u}²`,`Zusammen: ${f(b*h1+b*h2/2)} ${u}²`]);}
+const KP=[
+ {p:[[0,0],[8,0],[8,3],[5,6],[0,6]],A:43.5,s:['Ergänzen: Rechteck 8 · 6 = 48 cm²','Fehlende Ecke ist ein Dreieck: 3 · 3 : 2 = 4,5 cm²','48 − 4,5 = 43,5 cm²']},
+ {p:[[0,0],[6,0],[9,4],[3,4],[3,7],[0,7]],A:39,s:['Zerlegen: unten ein Trapez mit a = 9, c = 6, h = 4: (9 + 6) · 4 : 2 = 30 cm²','Oben ein Rechteck: 3 · 3 = 9 cm²','30 + 9 = 39 cm²']},
+ {p:[[0,2],[5,2],[5,0],[9,3],[5,6],[5,4],[0,4]],A:22,s:['Zerlegen: Rechteck 5 · 2 = 10 cm²','Pfeilspitze ist ein Dreieck mit g = 6 und h = 4: 6 · 4 : 2 = 12 cm²','10 + 12 = 22 cm²']},
+ {p:[[0,0],[10,0],[8,3],[6,3],[6,6],[2,6],[2,3],[0,3]],A:39,s:['Zerlegen: unten ein Trapez mit a = 10, c = 8, h = 3: (10 + 8) · 3 : 2 = 27 cm²','Oben ein Rechteck: 4 · 3 = 12 cm²','27 + 12 = 39 cm²']}
+];
+function gZf5(){const k=pick(KP);
+  return T('zf',2,`<p>Ein Kästchen ist 1 cm lang und 1 cm breit. Zerlege oder ergänze die Figur und berechne ihren Flächeninhalt. Die Längen liest du an den Kästchen ab.</p>`,kaestchen(k.p),[
+    num('Flächeninhalt A',k.A,'cm²')],
+    ['Such Teilfiguren, die du kennst: Rechteck, Dreieck, Trapez.','Zeichne die Zerlegung ins Heft und schreib an jede Teilfigur ihre Maße.'],k.s);}
+function gZf6(){const W=pick([12,14,16]),H=pick([5,6]),t1=pick([6,8]),k=1,d=pick([3,4]),xl=(W-t1)/2,xr=xl+t1,t2=t1-2*k;
+  const ps=[[0,0],[W,0],[W,H],[xr,H],[xr-k,H-d],[xl+k,H-d],[xl,H],[0,H]];
+  const fig=Fig(ps,{H:190}).poly(ps).seg([xl,H],[xr,H]).lab([0,0],[W,0],`${W} m`).lab([W,0],[W,H],`${H} m`).txt([W/2,H],`${t1} m`,{dy:-9,cls:'labp'}).txt([W/2,H-d],`${t2} m`,{dy:13}).seg([xl+k+0.6,H],[xl+k+0.6,H-d]).txt([xl+k+0.6,H-d/2],`${d} m`,{anchor:'start',dx:5,cls:'labp'}).svg();
+  const cut=(t1+t2)*d/2;
+  return T('zf',3,`<p>Aus einer rechteckigen Platte wurde oben ein Stück herausgeschnitten. Der Ausschnitt ist ein Trapez: oben ${t1} m breit, unten ${t2} m breit, ${d} m tief. Berechne den Flächeninhalt der übrigen Platte.</p>`,fig,[
+    num('Flächeninhalt des Ausschnitts',cut,'m²',{traps:[[(t1+t2)*d,'Halbieren vergessen.']]}),
+    num('Flächeninhalt der Platte',W*H-cut,'m²',{traps:[[W*H,'Der Ausschnitt muss noch weg.']]})],
+    ['Ergänzungsmethode: volles Rechteck minus Trapez.',`Trapez: (${t1} + ${t2}) · ${d} : 2`],
+    [`Rechteck: ${W} · ${H} = ${W*H} m²`,`Trapez: (${t1} + ${t2}) · ${d} : 2 = ${f(cut)} m²`,`Platte: ${W*H} − ${f(cut)} = ${f(W*H-cut)} m²`]);}
+function gZf7(){const b=pick([6,8]),h1=pick([3,4]),h2=pick([2,3]),s=pick([1,2]),r=pick([5,6,8]);const wall=b*h1+b*h2/2,area=wall-s*s,liter=Math.ceil(area/r);
+  const ps=[[0,0],[b,0],[b,h1],[b/2,h1+h2],[0,h1]];const wx=b/2-s/2,wy=1;
+  const fig=Fig(ps,{H:230}).poly(ps).poly([[wx,wy],[wx+s,wy],[wx+s,wy+s],[wx,wy+s]],'terr').seg([0,h1],[b,h1]).seg([b/2,h1],[b/2,h1+h2]).lab([0,0],[b,0],`${b} m`).lab([b,0],[b,h1],`${h1} m`).txt([b/2,h1+h2*0.4],`${h2} m`,{anchor:'start',dx:5,cls:'labp'}).txt([b/2,wy+s],'Fenster',{dy:-8,cls:'sm'}).svg();
+  return T('zf',3,`<p>Die Giebelwand eines Schuppens soll gestrichen werden. Das quadratische Fenster (Seitenlänge ${s} m) wird nicht gestrichen. Ein Liter Farbe reicht für ${r} m². Farbe gibt es nur in ganzen Litern.</p>`,fig,[
+    num('Fläche, die gestrichen wird',area,'m²',{traps:[[wall,'Das Fenster muss noch abgezogen werden.']]}),
+    num('Wie viele Liter Farbe müssen gekauft werden?',liter,'l',{traps:(area/r)%1?[[r2(area/r),'Rechnerisch stimmt das. Aber es gibt nur ganze Liter: aufrunden.'],[Math.floor(area/r),'Abrunden reicht nicht, dann bleibt ein Stück Wand ohne Farbe.']]:[]})],
+    ['Wand = Rechteck + Dreieck. Dann das Fenster abziehen.','Teile die Fläche durch die Reichweite und runde auf.'],
+    [`Rechteck: ${b} · ${h1} = ${b*h1} m², Dreieck: ${b} · ${h2} : 2 = ${f(b*h2/2)} m²`,`Fenster: ${s} · ${s} = ${s*s} m²`,`Zu streichen: ${f(wall)} − ${s*s} = ${f(area)} m²`,`${f(area)} : ${r} = ${f(area/r)} → ${liter} Liter kaufen`]);}
+
+/* ---------- Sachaufgaben ---------- */
+function gSa1(){const c=pick([{t:'Eine Tischplatte',a:[110,160],b:[60,90],u:'cm',r:'Rundherum soll eine Kantenleiste geklebt werden. Wie lang muss sie sein?',q:'Wie groß ist die Tischplatte?'},{t:'Ein Gemüsebeet',a:[3,6],b:[1,2],u:'m',r:'Das Beet bekommt rundherum eine Einfassung aus Holz. Wie lang ist sie?',q:'Wie groß ist die Beetfläche?'},{t:'Ein Poster',a:[60,90],b:[40,50],u:'cm',r:'Es soll einen Rahmen aus Holzleisten bekommen. Wie viel Leiste wird gebraucht?',q:'Wie viel Wandfläche bedeckt das Poster?'}]);
+  const a=ri(c.a[0]/(c.u==='cm'?5:1),c.a[1]/(c.u==='cm'?5:1))*(c.u==='cm'?5:1),b=ri(c.b[0]/(c.u==='cm'?5:1),c.b[1]/(c.u==='cm'?5:1))*(c.u==='cm'?5:1);
+  return T('sa',1,`<p>${c.t} ist rechteckig, <b>${a} ${c.u}</b> lang und <b>${b} ${c.u}</b> breit.</p>`,null,[
+    num(c.q,a*b,c.u+'²',{units:AU(c.u),traps:[[2*(a+b),'Das ist der Rand. Gefragt ist hier die Fläche.']]}),
+    num(c.r,2*(a+b),c.u,{units:AU(c.u),traps:[[a*b,'Das ist die Fläche. Gefragt ist hier der Rand, also der Umfang.']]})],
+    ['Überleg bei jeder Frage: Geht es um das, was innen liegt (Fläche), oder um den Rand (Umfang)?'],
+    [`Fläche: ${a} · ${b} = ${a*b} ${c.u}²`,`Rand: 2 · (${a} + ${b}) = ${2*(a+b)} ${c.u}`]);}
+function gSa2(){const a=pick([4,4.5,5,5.5]),b=pick([3,3.2,3.6,4]),p=pick([18,22,25]),A=a*b,U=2*(a+b);
+  return T('sa',2,`<p>Ein rechteckiges Zimmer ist <b>${f(a)} m</b> lang und <b>${f(b)} m</b> breit. Es bekommt einen neuen Bodenbelag für <b>${p} € pro m²</b>. An den Wänden entlang werden Fußleisten angebracht, nur an der <b>0,9 m</b> breiten Tür nicht.</p>`,null,[
+    num('Fläche des Bodens',A,'m²'),
+    num('Kosten für den Bodenbelag',A*p,'€',{traps:[[U*p,'Der Preis gilt pro m² Fläche, nicht pro Meter Rand.']]}),
+    num('Länge der Fußleisten',U-0.9,'m',{traps:[[U,'Die Tür bleibt frei: 0,9 m abziehen.']]})],
+    ['Boden → Fläche. Fußleisten → Umfang.','Kosten = Fläche · Preis pro m².'],
+    [`A = ${f(a)} · ${f(b)} = ${f(A)} m²`,`Kosten: ${f(A)} · ${p} € = ${eur(A*p)} €`,`Umfang: 2 · (${f(a)} + ${f(b)}) = ${f(U)} m, minus Tür: ${f(U-0.9)} m`]);}
+function gSa3(){const g=pick([3,3.5,4,4.5,5]),h=pick([2,3,4]),p=pick([12,15,18]),A=g*h/2;
+  return T('sa',2,`<p>Familie Yilmaz kauft ein dreieckiges Sonnensegel für die Terrasse. Die Grundseite ist <b>${f(g)} m</b> lang, die Höhe beträgt <b>${h} m</b>. Der Stoff kostet <b>${p} € pro m²</b>.</p>`,null,[
+    num('Wie viel Stoff ist das?',A,'m²',{traps:[[g*h,'Ein Dreieck ist nur halb so groß: g · h : 2.']]}),
+    num('Was kostet der Stoff?',A*p,'€',{traps:[[g*h*p,'Bei der Fläche das Halbieren vergessen.']]})],
+    ['A = g · h : 2','Kosten = Fläche · Preis pro m².'],[`A = ${f(g)} · ${h} : 2 = ${f(A)} m²`,`${f(A)} · ${p} € = ${eur(A*p)} €`]);}
+function gSa4(){const a=pick([6,7,8,9]),c=pick([3,4,5]),h=pick([2,3]),r=4,A=(a+c)*h/2,n=Math.ceil(A/r);const t={a,c,h,x1:0,x2:a-c,b:0,d:h};
+  return T('sa',2,`<p>Eine neue Gartenmauer soll von vorn verputzt werden. Ihre Vorderseite ist ein Trapez. Ein Sack Putz reicht für ${r} m².</p>`,trFig(t,'m',{noSides:true,a:`${a} m`,c:`${c} m`,h:`${h} m`}),[
+    num('Wie groß ist die Fläche?',A,'m²',{traps:[[(a+c)*h,'Halbieren vergessen.'],[a*h,'Du brauchst beide parallelen Seiten.']]}),
+    num('Wie viele Säcke Putz werden gebraucht?',n,'Säcke',{traps:(A/r)%1?[[r2(A/r),'Man kann nur ganze Säcke kaufen: aufrunden.'],[Math.floor(A/r),'Abgerundet reicht der Putz nicht.']]:[]})],
+    ['Die beiden parallelen Seiten sind oben und unten. Die linke Seite ist die Höhe.','Fläche durch Reichweite teilen, dann aufrunden.'],
+    [`A = (${a} + ${c}) · ${h} : 2 = ${f(A)} m²`,`${f(A)} : ${r} = ${f(A/r)} → ${n} Säcke`]);}
+function gSa5(){const s=pick([20,25]),W=pick(s===20?[240,300,360]:[250,300,350]),H=pick(s===20?[120,180,200]:[150,200,250]);const n=(W/s)*(H/s);
+  return T('sa',2,`<p>Eine Wand im Bad ist <b>${f(W/100)} m</b> breit und <b>${f(H/100)} m</b> hoch. Sie wird mit quadratischen Fliesen von <b>${s} cm</b> Seitenlänge gefliest. Fugen werden nicht mitgerechnet.</p>`,null,[
+    num('Wie viele Fliesen werden gebraucht?',n,'Fliesen',{traps:[[W/100*H/100,'Das ist die Wandfläche in m². Gefragt ist die Anzahl der Fliesen.'],[W*H/s,'Eine Fliese hat die Fläche s · s.']]})],
+    ['Rechne alles in cm um.',`Wie viele Fliesen passen nebeneinander (${W} : ${s}) und wie viele übereinander (${H} : ${s})?`],
+    [`Breite: ${W} cm : ${s} cm = ${W/s} Fliesen`,`Höhe: ${H} cm : ${s} cm = ${H/s} Fliesen`,`${W/s} · ${H/s} = ${n} Fliesen`]);}
+function gSaGarten(){const W=pick([24,25,26,28]),Hp=pick([18,20,22]),hw=pick([8,9,10]),hh=pick([7,8]),c1=6,c2=pick([3,4]),th=pick([2,3,4]),z=pick([[2,30],[2,36],[1,17]]);
+  const hx=6,hy=4,tx=hx+(hw-c1)/2,ty=hy+hh;const terr=(c1+c2)*th/2,rasen=W*Hp-hw*hh-terr,U=2*(W+Hp),preis=U/z[0]*z[1];
+  const plot=[[0,0],[W,0],[W,Hp],[0,Hp]],house=[[hx,hy],[hx+hw,hy],[hx+hw,hy+hh],[hx,hy+hh]],tr=[[tx,ty],[tx+c1,ty],[tx+c1-(c1-c2)/2,ty+th],[tx+(c1-c2)/2,ty+th]];
+  const fig=Fig(plot,{H:280,pad:36,padX:52}).poly(plot,'lawn').poly(house,'house').poly(tr,'terr')
+    .lab([0,0],[W,0],`${W} m`).lab([W,0],[W,Hp],`${Hp} m`)
+    .txt([hx+hw/2,hy+hh/2],'Haus').lab(house[0],house[1],`${hw} m`,{ref:[hx+hw/2,hy+hh/2],cls:'sm'}).lab(house[1],house[2],`${hh} m`,{ref:[hx+hw/2,hy+hh/2],cls:'sm'})
+    .txt([hx+hw/2,ty-1],`${c1} m`,{cls:'sm'}).lab(tr[3],tr[2],`${c2} m`,{ref:[tx+c1/2,ty],cls:'sm'})
+    .seg([tx+c1+1,ty],[tx+c1+1,ty+th]).txt([tx+c1+1,ty+th/2],`${th} m`,{anchor:'start',dx:5,cls:'labp'})
+    .txt([tx-0.6,ty+th/2],'Terrasse',{anchor:'end',cls:'sm'}).txt([W-4,Hp-2],'Rasen',{cls:'sm'}).svg();
+  return T('sa',3,`<p>Eine Gartenbaufirma gestaltet ein rechteckiges Grundstück neu. Das Haus ist rechteckig. Die Terrasse ist ein Trapez und liegt direkt am Haus. Alles andere wird Rasen.</p><p>Das Grundstück bekommt rundherum einen Zaun. <b>${z[0]} m Zaun ${z[0]===1?'kostet':'kosten'} ${z[1]} €.</b></p>`,fig,[
+    num('a) Flächeninhalt der Terrasse',terr,'m²',{traps:[[(c1+c2)*th,'Halbieren vergessen.']]}),
+    num('b) Flächeninhalt des Rasens',rasen,'m²',{traps:[[W*Hp-hw*hh,'Die Terrasse muss auch noch weg.'],[W*Hp,'Haus und Terrasse abziehen.']]}),
+    num('c) Preis für den Zaun',preis,'€',{traps:z[0]===2?[[U*z[1],`Der Preis gilt für 2 m. Teil die Zaunlänge erst durch 2.`],[U,'Das ist die Zaunlänge in m. Gefragt ist der Preis.']]:[[U,'Das ist die Zaunlänge in m. Gefragt ist der Preis.']]})],
+    ['Schreib zuerst auf, welche Maße zu welcher Figur gehören.','Rasen = ganzes Grundstück − Haus − Terrasse.','Zaun: Umfang des Grundstücks. Dann überleg, wie oft die Preis-Einheit hineinpasst.'],
+    [`Terrasse: (${c1} + ${c2}) · ${th} : 2 = ${f(terr)} m²`,`Grundstück: ${W} · ${Hp} = ${W*Hp} m², Haus: ${hw} · ${hh} = ${hw*hh} m²`,`Rasen: ${W*Hp} − ${hw*hh} − ${f(terr)} = ${f(rasen)} m²`,`Zaun: 2 · (${W} + ${Hp}) = ${U} m`,z[0]===2?`${U} m : 2 m = ${U/2} Stücke, ${U/2} · ${z[1]} € = ${eur(preis)} €`:`${U} · ${z[1]} € = ${eur(preis)} €`]);}
+function gSaGrund(){const B=pick([18,20,22]),L=pick([28,30,32]),hw=pick([9,10]),hh=pick([10,12]),gw=pick([6,7]),gh=4,k1=pick([6,8]),k2=pick([4,5]);
+  const pP=pick([24.5,22.5]),pR=pick([5.6,5.9]),nPf=pick([4,5]),pPf=pick([0.8,0.7]);
+  const haus=hw*hh,gar=gw*gh,einf=(gw+gw+2)*5/2,beet=k1*k2/2,rasen=B*L-haus-gar-einf-beet;
+  const plot=[[0,0],[B,0],[B,L],[0,L]],H=[[3,11],[3+hw,11],[3+hw,11+hh],[3,11+hh]],G=[[B-gw,5],[B,5],[B,9],[B-gw,9]],E=[[B-gw-2,0],[B,0],[B,5],[B-gw,5]],Be=[[0,L],[k1,L],[0,L-k2]];
+  const fig=Fig(plot,{H:420,pad:38}).poly(plot,'lawn').poly(H,'house').poly(G,'terr').poly(E,'terr').poly(Be,'bed')
+    .txt([B/2+2,L],`${B} m`,{dy:-9}).txt([0,L/2-3],`${L} m`,{anchor:'end',dx:-5})
+    .txt([3+hw/2,11+hh/2],'Haus').txt([3+hw/2,11+hh],`${hw} m`,{dy:13,cls:'sm'}).txt([3+hw,11+hh/2],`${hh} m`,{anchor:'end',dx:-5,cls:'sm'})
+    .txt([B-gw/2,7],'Garage',{cls:'sm'}).txt([B-gw/2,9],`${gw} m`,{dy:-8,cls:'sm'}).txt([B-gw,7],`${gh} m`,{anchor:'end',dx:-5,cls:'sm'})
+    .txt([B-gw/2-0.5,2.5],'Einfahrt',{cls:'sm'}).txt([B-(gw+2)/2,0],`${gw+2} m`,{dy:13,cls:'sm'}).txt([B,2.5],'5 m',{anchor:'start',dx:4,cls:'sm'})
+    .txt([k1/2,L],`${k1} m`,{dy:-9,cls:'sm'}).txt([0,L-k2/2],`${k2} m`,{anchor:'end',dx:-4,cls:'sm'}).txt([k1*0.3,L-k2*0.38],'Beet',{cls:'sm'})
+    .txt([B/2,L-5],'Rasen',{cls:'sm'}).svg();
+  return T('sa',3,`<p>Ein rechteckiges Grundstück ist bebaut: rechteckiges Haus, rechteckige Garage, davor die Einfahrt (ein Trapez, parallele Seiten ${gw} m an der Garage und ${gw+2} m an der Straße, Höhe 5 m) und oben links ein dreieckiges Blumenbeet mit rechtem Winkel in der Grundstücksecke. Der Rest ist Rasen.</p><p>Preise: Pflastersteine <b>${eur(pP)} € pro m²</b>, Rollrasen <b>${eur(pR)} € pro m²</b>. Ins Beet kommen <b>${nPf} Pflanzen pro m²</b>, jede kostet <b>${eur(pPf)} €</b>.</p>`,fig,[
+    num('a) Grundfläche des Hauses',haus,'m²'),
+    num('b) Grundfläche der Garage',gar,'m²'),
+    num('c) Flächeninhalt der Einfahrt',einf,'m²',{traps:[[(2*gw+2)*5,'Halbieren vergessen.']]}),
+    num('d) Flächeninhalt des Beets',beet,'m²',{traps:[[k1*k2,'Das Beet ist ein Dreieck: halbieren.']]}),
+    num('e) Flächeninhalt des Rasens',rasen,'m²',{traps:[[B*L,'Zieh alle vier Teilflächen vom Grundstück ab.']]}),
+    num('f) Garage und Einfahrt werden neu gepflastert. Kosten?',(gar+einf)*pP,'€'),
+    num('g) Der Rollrasen wird erneuert. Kosten?',rasen*pR,'€'),
+    num('h) Das Beet wird neu bepflanzt. Kosten?',beet*nPf*pPf,'€',{traps:[[beet*pPf,`Pro m² kommen ${nPf} Pflanzen ins Beet.`]]})],
+    ['Arbeite der Reihe nach und schreib jedes Ergebnis auf. Du brauchst sie später wieder.','Rasen = Grundstück − Haus − Garage − Einfahrt − Beet.','Beet: erst die Zahl der Pflanzen ausrechnen (Fläche · Pflanzen pro m²), dann den Preis.'],
+    [`a) ${hw} · ${hh} = ${haus} m²`,`b) ${gw} · ${gh} = ${gar} m²`,`c) (${gw} + ${gw+2}) · 5 : 2 = ${f(einf)} m²`,`d) ${k1} · ${k2} : 2 = ${f(beet)} m²`,`e) ${B} · ${L} = ${B*L} m²; ${B*L} − ${haus} − ${gar} − ${f(einf)} − ${f(beet)} = ${f(rasen)} m²`,`f) (${gar} + ${f(einf)}) · ${eur(pP)} € = ${eur((gar+einf)*pP)} €`,`g) ${f(rasen)} · ${eur(pR)} € = ${eur(rasen*pR)} €`,`h) ${f(beet)} · ${nPf} = ${f(beet*nPf)} Pflanzen; ${f(beet*nPf)} · ${eur(pPf)} € = ${eur(beet*nPf*pPf)} €`]);}
+
+/* ---------- Koordinatensystem ---------- */
+const nz=(a,b)=>{let v=0;while(v===0)v=ri(a,b);return v;};
+function gKo1(){const p={n:'P',x:nz(-7,7),y:nz(-7,7)};let q={n:'Q',x:-Math.sign(p.x)*ri(1,7),y:nz(-7,7)};
+  const co=o=>({k:'coord',q:`Koordinaten von ${o.n}`,n:o.n,x:o.x,y:o.y});
+  return T('ko',1,`<p>Lies die Koordinaten der beiden Punkte ab.</p>`,gridSVG({pts:[p,q]}),[co(p),co(q)],
+    ['Zuerst der x-Wert (nach rechts oder links), dann der y-Wert (nach oben oder unten).','Links von der y-Achse und unterhalb der x-Achse sind die Werte negativ.'],
+    [`${P('P',p.x,p.y)}, ${P('Q',q.x,q.y)}`]);}
+function gKo2(){const pts=[{n:'A',x:ri(1,7),y:ri(1,7)},{n:'B',x:-ri(1,7),y:ri(1,7)},{n:'C',x:-ri(1,7),y:-ri(1,7)},{n:'D',x:ri(1,7),y:-ri(1,7)}];const ps=shuffle(pts).slice(0,3).map((p,i)=>({n:'ABC'[i],x:p.x,y:p.y}));
+  return T('ko',1,`<p>Trage die Punkte ${ps.map(p=>'<b>'+P(p.n,p.x,p.y)+'</b>').join(', ')} ein.</p>`,null,[{k:'plot',q:'Tippe die Punkte nacheinander ins Koordinatensystem.',targets:ps}],
+    ['Erst auf der x-Achse zum x-Wert gehen, dann von dort senkrecht zum y-Wert.','Ein Minus beim x-Wert heißt nach links, ein Minus beim y-Wert heißt nach unten.'],
+    ps.map(p=>`${P(p.n,p.x,p.y)}: ${Math.abs(p.x)} nach ${p.x<0?'links':'rechts'}, ${Math.abs(p.y)} nach ${p.y<0?'unten':'oben'}`));}
+function koShape(){const kind=pick(['Parallelogramm','Trapez','Drachen','Rechteck']);let pts,A,sol,hint;
+  if(kind==='Parallelogramm'){let g,s,h;do{g=ri(3,6);s=ri(1,3);h=ri(2,5);}while(g*g===s*s+h*h);const x=ri(-7,7-g-s),y=ri(-6,7-h);pts=[[x,y],[x+g,y],[x+g+s,y+h],[x+s,y+h]];A=g*h;sol=`Parallelogramm mit g = ${g} und h = ${h}: A = ${g} · ${h} = ${A} cm²`;hint='Grundseite waagerecht abzählen, Höhe senkrecht abzählen.';}
+  else if(kind==='Trapez'){const a=ri(5,8),s=ri(1,2),c=ri(2,a-s-1),h=ri(2,5),x=ri(-7,7-a),y=ri(-6,7-h);pts=[[x,y],[x+a,y],[x+s+c,y+h],[x+s,y+h]];A=(a+c)*h/2;sol=`Trapez mit a = ${a}, c = ${c}, h = ${h}: A = (${a} + ${c}) · ${h} : 2 = ${f(A)} cm²`;hint='Die parallelen Seiten liegen waagerecht. Zähl beide ab.';}
+  else if(kind==='Drachen'){const w=ri(2,3),p=ri(1,3),q=p+ri(1,3),cx=ri(-4,4),cy=ri(-7+q,7-p);pts=[[cx,cy-q],[cx+w,cy],[cx,cy+p],[cx-w,cy]];A=(p+q)*w;sol=`Drachen mit e = ${p+q} und f = ${2*w}: A = ${p+q} · ${2*w} : 2 = ${A} cm²`;hint='Zähl die beiden Diagonalen ab: von A nach C und von B nach D.';}
+  else{let a=ri(3,7),b=ri(2,5);if(a===b)a++;const x=ri(-7,7-a),y=ri(-6,7-b);pts=[[x,y],[x+a,y],[x+a,y+b],[x,y+b]];A=a*b;sol=`Rechteck mit a = ${a} und b = ${b}: A = ${a} · ${b} = ${A} cm²`;hint='Seitenlängen abzählen.';}
+  return{kind,pts,A,sol,hint};}
+function gKo3(){const s=koShape();const tg=s.pts.map((p,i)=>({n:'ABCD'[i],x:p[0],y:p[1]}));const others=['Parallelogramm','Trapez','Drachen','Rechteck','Raute'].filter(k=>k!==s.kind);
+  return T('ko',2,`<p>Trage die Punkte ${tg.map(p=>'<b>'+P(p.n,p.x,p.y)+'</b>').join(', ')} ein und verbinde sie in dieser Reihenfolge zu einem Viereck. Ein Kästchen ist 1 cm breit.</p>`,null,[
+    {k:'plot',q:'Tippe die Punkte nacheinander an.',targets:tg,connect:true},
+    mc('Welches Viereck ist entstanden?',[s.kind].concat(shuffle(others).slice(0,3)),`Es ist ein ${s.kind}.`),
+    num('Flächeninhalt',s.A,'cm²')],
+    ['Erst x (waagerecht), dann y (senkrecht).',s.hint],[s.sol]);}
+function gKo4(){const g=ri(4,8),h=ri(3,6),x=ri(-7,7-g),y=ri(-6,7-h),px=x+ri(0,g);const tg=[{n:'A',x:x,y:y},{n:'B',x:x+g,y:y},{n:'C',x:px,y:y+h}];
+  return T('ko',2,`<p>Trage das Dreieck mit den Ecken ${tg.map(p=>'<b>'+P(p.n,p.x,p.y)+'</b>').join(', ')} ein. Ein Kästchen ist 1 cm breit.</p>`,null,[
+    {k:'plot',q:'Tippe die Punkte nacheinander an.',targets:tg,connect:true},
+    num('Länge der Grundseite AB',g,'cm'),num('Höhe auf AB',h,'cm'),
+    num('Flächeninhalt',g*h/2,'cm²',{traps:[[g*h,'Halbieren vergessen.']]})],
+    ['Die Grundseite AB liegt waagerecht. Zähl die Kästchen.','Die Höhe ist der senkrechte Abstand von C zur Seite AB.'],
+    [`AB = ${g} cm, Höhe = ${h} cm`,`A = ${g} · ${h} : 2 = ${f(g*h/2)} cm²`]);}
+function gKo5(){let g,s,h;do{g=ri(3,6);s=ri(1,3);h=ri(2,5);}while(g*g===s*s+h*h);const x=ri(-7,7-g-s),y=ri(-6,7-h);const sh=[{n:'A',x:x,y:y},{n:'B',x:x+g,y:y},{n:'C',x:x+g+s,y:y+h}],D={n:'D',x:x+s,y:y+h};
+  return T('ko',3,`<p>Die Punkte ${sh.map(p=>'<b>'+P(p.n,p.x,p.y)+'</b>').join(', ')} sind drei Ecken eines Parallelogramms ABCD. Wo liegt die vierte Ecke D? Ein Kästchen ist 1 cm breit.</p>`,null,[
+    {k:'plot',q:'Tippe auf die Stelle, an der D liegen muss.',targets:[D],show:sh,blind:true,connect:true},
+    num('Flächeninhalt des Parallelogramms',g*h,'cm²')],
+    ['Im Parallelogramm sind gegenüberliegende Seiten parallel und gleich lang.',`Von B nach A gehst du ${g} Kästchen nach links. Geh von C aus genauso weit nach links.`],
+    [`D liegt ${g} Kästchen links von C: ${P('D',D.x,D.y)}`,`A = g · h = ${g} · ${h} = ${g*h} cm²`]);}
+function gKo6(){const w=ri(2,3),p=ri(1,3),q=p+ri(1,3),cx=ri(-3,3),cy=ri(-7+q,7-p);const sh=[{n:'A',x:cx,y:cy-q},{n:'B',x:cx+w,y:cy},{n:'C',x:cx,y:cy+p}],D={n:'D',x:cx-w,y:cy};
+  return T('ko',3,`<p>Die Punkte ${sh.map(p=>'<b>'+P(p.n,p.x,p.y)+'</b>').join(', ')} sind drei Ecken eines Drachens ABCD. Die Diagonale AC ist seine Symmetrieachse. Wo liegt D? Ein Kästchen ist 1 cm breit.</p>`,null,[
+    {k:'plot',q:'Tippe auf die Stelle, an der D liegen muss.',targets:[D],show:sh,blind:true,connect:true},
+    num('Flächeninhalt des Drachens',(p+q)*w,'cm²',{traps:[[(p+q)*2*w,'Halbieren vergessen.']]})],
+    ['D ist das Spiegelbild von B an der Strecke AC.',`B liegt ${w} Kästchen rechts von der Achse. D liegt genauso weit links.`],
+    [`${P('D',D.x,D.y)}`,`e = AC = ${p+q} cm, f = BD = ${2*w} cm`,`A = ${p+q} · ${2*w} : 2 = ${(p+q)*w} cm²`]);}
+function gKo7(){const x1=-ri(2,6),x2=ri(2,6),y1=-ri(1,5),y2=ri(1,5),a=x2-x1,b=y2-y1;
+  return T('ko',3,`<p>Ohne zu zeichnen: Ein Rechteck hat die Ecken <b>${P('A',x1,y1)}</b>, <b>${P('B',x2,y1)}</b>, <b>${P('C',x2,y2)}</b> und <b>${P('D',x1,y2)}</b>. Eine Einheit ist 1 cm.</p>`,null,[
+    num('Länge der Seite AB',a,'cm',{traps:[[x2+x1,'Von einer negativen zu einer positiven Zahl gehst du über die Null: Abstände addieren.'],[Math.abs(x2)-Math.abs(x1),'Über die Null hinweg musst du die Abstände addieren.']]}),
+    num('Länge der Seite BC',b,'cm'),
+    num('Flächeninhalt',a*b,'cm²'),num('Umfang',2*(a+b),'cm')],
+    ['A und B haben denselben y-Wert. Die Seite AB liegt also waagerecht.',`Von ${mz(x1)} bis 0 sind es ${-x1} Schritte, von 0 bis ${x2} noch einmal ${x2}.`],
+    [`AB: von ${mz(x1)} bis ${x2} sind ${-x1} + ${x2} = ${a} cm`,`BC: von ${mz(y1)} bis ${y2} sind ${-y1} + ${y2} = ${b} cm`,`A = ${a} · ${b} = ${a*b} cm², u = 2 · (${a} + ${b}) = ${2*(a+b)} cm`]);}
+
+/* ---------- Themen ---------- */
+const TOPICS=[['re','Rechteck & Quadrat'],['pa','Parallelogramm'],['dr','Dreieck'],['tr','Trapez'],['dk','Drachen & Raute'],['hv','Haus der Vierecke'],['zf','Zusammengesetzte Figuren'],['sa','Sachaufgaben'],['ko','Koordinatensystem']];
+const TNAME=Object.fromEntries(TOPICS);
+const AFBN={1:'Stufe I · Grundlagen',2:'Stufe II · Anwenden',3:'Stufe III · Knobeln und Begründen'};
+const ROM={1:'I',2:'II',3:'III'};
+const GEN={
+ re:{1:[gRe1,gRe2],2:[gRe3,gRe4,gRe5,gRe6],3:[gRe7,gRe8,gRe9]},
+ pa:{1:[gPa1,gPa2],2:[gPa3,gPa4,gPa5],3:[gPa6,gPa7]},
+ dr:{1:[gDr1,gDr2],2:[gDr3,gDr4,gDr5],3:[gDr6,gDr7,gDr8]},
+ tr:{1:[gTr1,gTr2],2:[gTr3,gTr4],3:[gTr5,gTr6]},
+ dk:{1:[gDk1,gDk2,gDk3],2:[gDk4,gDk5,gDk6],3:[gDk7,gDk8]},
+ hv:{1:HV.filter(r=>r[0]===1).map(gHv),2:HV.filter(r=>r[0]===2).map(gHv),3:HV.filter(r=>r[0]===3).map(gHv)},
+ zf:{1:[gZf1,gZf2],2:[gZf3,gZf4,gZf5],3:[gZf6,gZf7]},
+ sa:{1:[gSa1],2:[gSa2,gSa3,gSa4,gSa5],3:[gSaGarten,gSaGrund]},
+ ko:{1:[gKo1,gKo2],2:[gKo3,gKo4],3:[gKo5,gKo6,gKo7]}
+};
+const queues={};
+function nextTask(topic,afb){if(topic==='mix')topic=pick(TOPICS)[0];const key=topic+afb;if(!queues[key]||!queues[key].length)queues[key]=shuffle(GEN[topic][afb]);return queues[key].pop()();}
+
+/* ---------- Antwortfelder ---------- */
+let UID=0;
+const PART={
+ num(p,box,mode){const id='f'+(++UID);
+  box.innerHTML=`<label class="pq" for="${id}">${p.q}</label><div class="row"><input class="num" id="${id}" inputmode="decimal" autocomplete="off"> ${p.units?`<select id="${id}u" aria-label="Einheit wählen"><option value="">Einheit?</option>${p.units.map(u=>`<option>${u}</option>`).join('')}</select>`:`<span class="unit">${p.unit}</span>`}</div><div class="fb" aria-live="polite"></div>`;
+  const inp=$('input',box),sel=$('select',box),fb=$('.fb',box);
+  const c={ok:null,auto:false,grade(final){if(c.ok)return true;const v=parseNum(inp.value);let ok=false,msg='';
+    if(isNaN(v))msg=final?'Nicht bearbeitet.':'Hier fehlt noch eine Zahl.';
+    else if(close(v,p.ans)){if(sel&&sel.value!==p.unit)msg=sel.value===''?'Die Zahl stimmt. Wähl noch die Einheit.':(p.unit.indexOf('²')>0?'Die Zahl stimmt, die Einheit nicht. Ein Flächeninhalt braucht eine Quadrat-Einheit.':'Die Zahl stimmt, die Einheit nicht. Ein Umfang ist eine Länge, also ohne ².');else ok=true;}
+    else{const tr=(p.traps||[]).find(t=>close(v,r2(t[0]))&&!close(r2(t[0]),p.ans));msg=tr?tr[1]:'Das stimmt noch nicht.';}
+    if(final&&!ok)msg+=` Richtig: ${p.unit==='€'?eur(p.ans):f(p.ans)} ${p.unit}`;
+    c.ok=ok;box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok);fb.textContent=ok?'Richtig.':msg;if(ok||final){inp.disabled=true;if(sel)sel.disabled=true;}return ok;}};
+  return c;},
+ coord(p,box,mode){const id='f'+(++UID);
+  box.innerHTML=`<span class="pq">${p.q}</span><div class="row"><span class="unit">${p.n}(</span><input class="num co" id="${id}x" inputmode="text" autocomplete="off" aria-label="x-Wert von ${p.n}"><span class="unit">|</span><input class="num co" id="${id}y" inputmode="text" autocomplete="off" aria-label="y-Wert von ${p.n}"><span class="unit">)</span></div><div class="fb" aria-live="polite"></div>`;
+  const ix=$('#'+id+'x',box),iy=$('#'+id+'y',box),fb=$('.fb',box);
+  const c={ok:null,auto:false,grade(final){if(c.ok)return true;const x=parseNum(ix.value),y=parseNum(iy.value);let ok=false,msg='';
+    if(isNaN(x)||isNaN(y))msg=final?'Nicht bearbeitet.':'Trag beide Werte ein.';
+    else if(x===p.x&&y===p.y)ok=true;
+    else if(x===p.y&&y===p.x&&p.x!==p.y)msg='x und y sind vertauscht. Erst der Wert auf der waagerechten Achse.';
+    else if(Math.abs(x)===Math.abs(p.x)&&Math.abs(y)===Math.abs(p.y))msg='Die Beträge stimmen. Prüf die Vorzeichen: links und unten ist Minus.';
+    else msg='Das stimmt noch nicht.';
+    if(final&&!ok)msg+=` Richtig: ${P(p.n,p.x,p.y)}`;
+    c.ok=ok;box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok);fb.textContent=ok?'Richtig.':msg;if(ok||final){ix.disabled=iy.disabled=true;}return ok;}};
+  return c;},
+ mc(p,box,mode){box.innerHTML=`<span class="pq">${p.q}</span><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+  const o=$('.opts',box),fb=$('.fb',box);let sel=-1,locked=false;
+  p.opts.forEach((t,i)=>{o.append(el('button',{class:'opt',type:'button','aria-pressed':'false',onclick:()=>{if(locked)return;sel=i;[...o.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));}},t));});
+  const c={ok:null,auto:false,grade(final){if(c.ok)return true;let ok=sel===p.c,msg='';
+    if(sel<0)msg=final?'Nicht bearbeitet. ':'Wähl eine Antwort aus.';else if(!ok)msg=final?'':'Das passt nicht. Lies die Antworten noch einmal genau.';
+    if(ok||final){locked=true;o.children[p.c].classList.add('right');msg=(ok?'Richtig. ':msg+'Richtig ist die grün markierte Antwort. ')+p.why;}
+    c.ok=ok;box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok);fb.textContent=msg;return ok;}};
+  return c;},
+ plot(p,box,mode,changed){box.innerHTML=`<span class="pq">${p.q}</span><div class="row" style="margin-bottom:6px"><span class="now"></span></div><svg class="ks live" viewBox="0 0 340 340" role="application" aria-label="Koordinatensystem zum Antippen"></svg><div class="row" style="margin-top:6px"></div><div class="fb" aria-live="polite"></div>`;
+  const svg=$('svg',box),now=$('.now',box),fb=$('.fb',box),tools=box.querySelectorAll('.row')[1];let placed=[],miss=null,errors=0,locked=false;const test=mode==='test';
+  const draw=()=>{const pts=(p.show||[]).map(q=>({n:q.n,x:q.x,y:q.y}));placed.forEach((q,i)=>pts.push({n:p.targets[i].n,x:q[0],y:q[1],cls:test&&!locked?'':(q[0]===p.targets[i].x&&q[1]===p.targets[i].y?'good':'miss')}));if(miss)pts.push({x:miss[0],y:miss[1],cls:'miss'});
+    let poly=null;if(p.connect&&placed.length===p.targets.length)poly=(p.show||[]).map(q=>[q.x,q.y]).concat(placed);
+    svg.innerHTML=gridInner({pts:pts,poly:poly}).html;const t=p.targets[placed.length];now.innerHTML=t?(p.blind?`Gesucht: <b>${t.n}</b>`:`Jetzt: <b>${P(t.n,t.x,t.y)}</b>`):'Alle Punkte sind eingetragen.';};
+  svg.addEventListener('click',ev=>{if(locked||placed.length>=p.targets.length)return;const r=svg.getBoundingClientRect();const x=Math.round(((ev.clientX-r.left)*340/r.width-170)/20),y=Math.round((170-(ev.clientY-r.top)*340/r.height)/20);if(Math.abs(x)>8||Math.abs(y)>8)return;const t=p.targets[placed.length];
+    if(test){placed.push([x,y]);}
+    else if(x===t.x&&y===t.y){placed.push([x,y]);miss=null;fb.textContent='';box.classList.remove('bad');}
+    else{errors++;miss=[x,y];box.classList.add('bad');fb.textContent=p.blind?`(${mz(x)}|${mz(y)}) passt nicht.`:`Das ist (${mz(x)}|${mz(y)}).`+(x===t.y&&y===t.x?' Du hast x und y vertauscht.':(Math.abs(x)===Math.abs(t.x)&&Math.abs(y)===Math.abs(t.y)?' Achte auf die Vorzeichen.':''));}
+    draw();if(!test&&placed.length===p.targets.length){c.ok=true;box.classList.add('ok');fb.textContent=errors?'Jetzt stimmt es.':'Richtig eingetragen.';changed&&changed();}});
+  if(test)tools.append(el('button',{class:'btn ghost small',type:'button',onclick:()=>{if(!locked){placed.pop();draw();}}},'Letzten Punkt löschen'));
+  const c={ok:null,auto:!test,grade(final){if(!test)return !!c.ok;locked=true;const ok=placed.length===p.targets.length&&placed.every((q,i)=>q[0]===p.targets[i].x&&q[1]===p.targets[i].y);c.ok=ok;draw();box.classList.toggle('ok',ok);box.classList.toggle('bad',!ok);fb.textContent=ok?'Richtig eingetragen.':'Nicht alle Punkte stimmen. Richtig: '+p.targets.map(t=>P(t.n,t.x,t.y)).join(', ');return ok;}};
+  draw();return c;},
+ self(p,box,mode,changed){box.innerHTML=`<span class="pq">${p.q}</span><div class="row"></div><div class="fb"></div>`;const row=$('.row',box),fb=$('.fb',box);
+  const c={ok:null,auto:true,grade(){return !!c.ok;}};
+  row.append(el('button',{class:'btn ghost small',type:'button',onclick:()=>{row.innerHTML='';fb.innerHTML=`<div class="solution"><p class="h">Musterlösung</p><p>${p.model}</p></div>`;
+    const r2_=el('div',{class:'row',style:'margin-top:8px'});r2_.append(el('button',{class:'btn small',type:'button',onclick:()=>{c.ok=true;box.classList.add('ok');r2_.remove();changed&&changed();}},'So ähnlich hatte ich es'),el('button',{class:'btn ghost small',type:'button',onclick:()=>{c.ok=true;r2_.remove();changed&&changed();}},'Hatte ich nicht, jetzt verstanden'));fb.append(r2_);}},'Aufgeschrieben, Musterlösung zeigen'));
+  return c;}
+};
+
+function renderTask(t,host,mode,cb){cb=cb||{};host.innerHTML='';const st={shown:false,done:false,hint:0};
+  const card=el('div',{class:'task'});
+  card.append(el('div',{class:'meta'},`${cb.nr?`<span>Aufgabe ${cb.nr}</span>`:''}<span class="afb l${t.afb}" title="${AFBN[t.afb]}">${ROM[t.afb]}</span><span>${TNAME[t.topic]}</span>`));
+  if(t.text)card.append(el('div',{class:'text'},t.text));
+  if(t.fig)card.append(el('div',{class:'figbox'},t.fig));
+  const parts=el('div',{class:'parts'});card.append(parts);
+  const extra=el('div',{style:'display:flex;flex-direction:column;gap:10px'});
+  const check=()=>{if(st.done)return;if(ctrls.every(c=>c.ok)){st.done=true;finish();}};
+  const ctrls=t.parts.map(p=>{const box=el('div',{class:'part'});parts.append(box);return PART[p.k](p,box,mode,check);});
+  const showSol=()=>{if($('.solution.main',extra))return;extra.append(el('div',{class:'solution main'},`<p class="h">Rechenweg</p>${t.sol.map(s=>`<p>${s}</p>`).join('')}`));};
+  function finish(){acts.innerHTML='';extra.append(el('div',{class:'banner ok'},st.shown?'Geschafft. Du hast dir den Rechenweg angesehen, deshalb zählt die Aufgabe nicht für den Lernstand. Probier gleich noch eine.':'Alles richtig.'));showSol();
+    const nx=el('button',{class:'btn',type:'button',onclick:()=>cb.next&&cb.next()},'Nächste Aufgabe');acts.append(nx);cb.done&&cb.done(!st.shown);nx.focus({preventScroll:true});}
+  const acts=el('div',{class:'actions'});
+  if(mode==='practice'){
+    const needs=ctrls.some(c=>!c.auto);
+    if(needs)acts.append(el('button',{class:'btn',type:'button',onclick:()=>{ctrls.forEach(c=>{if(!c.auto)c.grade(false);});check();}},'Prüfen'));
+    const hb=el('button',{class:'btn ghost',type:'button',onclick:()=>{if(st.hint<t.hints.length){extra.append(el('div',{class:'hint'},`<b>Tipp ${st.hint+1}:</b> ${t.hints[st.hint]}`));st.hint++;}hb.textContent=st.hint<t.hints.length?`Noch ein Tipp (${st.hint+1}/${t.hints.length})`:'Keine weiteren Tipps';if(st.hint>=t.hints.length)hb.disabled=true;}},`Tipp (1/${t.hints.length})`);
+    acts.append(hb,el('button',{class:'btn ghost',type:'button',onclick:()=>{st.shown=true;showSol();}},'Rechenweg zeigen'),el('button',{class:'btn ghost',type:'button',onclick:()=>cb.next&&cb.next()},'Überspringen'));
+    card.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();ctrls.forEach(c=>{if(!c.auto)c.grade(false);});check();}});
+  }
+  card.append(acts,extra);host.append(card);
+  return{grade(){const res=ctrls.map(c=>c.grade(true));showSol();return res;}};}
+
+/* ---------- Ansichten ---------- */
+const app=$('#app');let view='start',sel={topic:'re',afb:1},timerId=null;
+const cellOf=(t,a)=>store.cells[t+'|'+a]||{ok:0,seen:0};
+function go(v){view=v;if(timerId){clearInterval(timerId);timerId=null;}document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.view===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});({start:vStart,formeln:vFormeln,ueben:vUeben,test:vTest})[v]();window.scrollTo(0,0);}
+function nextOpen(){for(const a of[1,2,3])for(const t of TOPICS)if(cellOf(t[0],a).ok<2)return{topic:t[0],afb:a};return null;}
+
+function vStart(){app.innerHTML='';
+  const days=Math.ceil((new Date(2026,11,14)-new Date(new Date().toDateString()))/864e5);
+  const when=days>1?`Noch ${days} Tage bis zur Arbeit`:days===1?'Morgen ist die Arbeit':days===0?'Heute ist die Arbeit':'Klassenarbeit Nr. 2';
+  const no=nextOpen();
+  const hero=el('section',{class:'sheet hero'},`<div class="eyebrow">${when} · Montag, 14.12.</div><h1>Haus der Vierecke, Figuren und Flächen</h1><p>Hier übst du alles, was auf der Checkliste steht. Jede Aufgabe hat neue Zahlen, Tipps und einen Rechenweg. Stufe I sind die Grundlagen, Stufe II Anwendungen, Stufe III Knobel- und Begründungsaufgaben. Rechne im Heft mit und tipp nur das Ergebnis ein.</p><div class="go"></div>`);
+  const g=$('.go',hero);
+  g.append(el('button',{class:'btn',onclick:()=>{if(no)sel=no;go('ueben');}},no?`Weiter üben: ${TNAME[no.topic]}, Stufe ${ROM[no.afb]}`:'Gemischt weiter üben'),el('button',{class:'btn ghost',onclick:()=>go('formeln')},'Formeln ansehen'));
+  app.append(hero);
+
+  const m=el('section',{class:'sheet'},`<h2>Dein Lernstand</h2><table class="matrix"><thead><tr><th>Thema</th><th class="c">Stufe I</th><th class="c">Stufe II</th><th class="c">Stufe III</th></tr></thead><tbody></tbody></table><p class="legend">Ein grüner Punkt steht für eine Aufgabe, die du ohne Blick in den Rechenweg gelöst hast. Zwei Punkte: Das Feld sitzt. Tipp auf ein Feld, um genau dort zu üben. Der Lernstand wird nur auf diesem Gerät gespeichert.</p>`);
+  const tb=$('tbody',m);TOPICS.forEach(t=>{const tr=el('tr',{},`<td>${t[1]}</td>`);[1,2,3].forEach(a=>{const c=cellOf(t[0],a),td=el('td',{class:'c'});td.append(el('button',{class:'cell'+(c.ok>=2?' full':''),'aria-label':`${t[1]}, Stufe ${ROM[a]}: ${Math.min(c.ok,2)} von 2 gelöst`,onclick:()=>{sel={topic:t[0],afb:a};go('ueben');}},`<i class="${c.ok>=1?'on':''}"></i><i class="${c.ok>=2?'on':''}"></i>`));tr.append(td);});tb.append(tr);});
+  app.append(m);
+
+  const PLAN=[['Samstag','ca. 60 bis 75 Minuten',['Formelkarten durchgehen, dann verdecken und abfragen','Stufe I bei allen Themen, bis je zwei Punkte grün sind','Stufe II bei Rechteck, Parallelogramm, Dreieck, Trapez, Drachen und Raute','Buch S. 144/145 Nr. 1 bis 8 fertig machen und mit den Lösungen hinten im Buch vergleichen']],
+   ['Sonntag','ca. 90 Minuten mit Pause',['Formeln noch einmal verdeckt abfragen','Zusammengesetzte Figuren und Sachaufgaben, Stufe II und III','Koordinatensystem und Haus der Vierecke, Stufe II und III','Buch S. 147 Nr. 8 und Nr. 22/23','Probearbeit schreiben, danach die Fehler-Themen gezielt nachüben']],
+   ['Montag früh','5 Minuten',['Formelkarten einmal verdeckt abfragen. Nichts Neues mehr anfangen.']]];
+  const pl=el('section',{class:'sheet'},`<h2>Plan für die zwei Tage</h2><div class="plan"></div>`);const pg=$('.plan',pl);
+  PLAN.forEach((d,i)=>{const box=el('div',{class:'day'},`<h3>${d[0]}</h3><div class="muted" style="font-size:14.5px;margin-bottom:4px">${d[1]}</div>`);d[2].forEach((s,j)=>{const id='p'+i+'_'+j,lab=el('label',{class:'chk',for:id});const cb=el('input',{type:'checkbox',id:id});cb.checked=!!store.plan[id];cb.addEventListener('change',()=>{store.plan[id]=cb.checked;save();});lab.append(cb,el('span',{},s));box.append(lab);});pg.append(box);});
+  app.append(pl);}
+
+function vFormeln(){app.innerHTML='';
+  const sq=[[0,0],[4,0],[4,4],[0,4]];
+  const cards=[
+   ['Rechteck',Fig([[0,0],[7,0],[7,4],[0,4]],{H:150}).poly([[0,0],[7,0],[7,4],[0,4]]).lab([0,0],[7,0],'a').lab([7,0],[7,4],'b').svg(),'A = <b>a · b</b>','u = <b>2 · (a + b)</b>','Fläche in cm², Umfang in cm.'],
+   ['Quadrat',Fig(sq,{H:150}).poly(sq).lab([0,0],[4,0],'a').lab([4,0],[4,4],'a').svg(),'A = <b>a · a</b>','u = <b>4 · a</b>','a² heißt a mal a, nicht 2 mal a.'],
+   ['Parallelogramm',Fig([[0,0],[7,0],[9,4],[2,4]],{H:150}).poly([[0,0],[7,0],[9,4],[2,4]]).seg([2,0],[2,4]).ra([2,0],[1,0],[0,1]).lab([0,0],[7,0],'g').lab([7,0],[9,4],'b').lab([2,0],[2,4],'h',{ref:[1,2],cls:'labp'}).svg(),'A = <b>g · h</b>','u = <b>2 · (g + b)</b>','h steht senkrecht auf g. Nie die schräge Seite in die Flächenformel setzen.'],
+   ['Dreieck',Fig([[0,0],[8,0],[3,5]],{H:150}).poly([[0,0],[8,0],[3,5]]).seg([3,0],[3,5]).ra([3,0],[1,0],[0,1]).lab([0,0],[8,0],'g').lab([0,0],[3,5],'a').lab([8,0],[3,5],'b').lab([3,0],[3,5],'h',{ref:[2,2],cls:'labp'}).svg(),'A = <b>g · h : 2</b>','u = <b>a + b + g</b>','Ein Dreieck ist ein halbes Parallelogramm. Deshalb : 2.'],
+   ['Trapez',Fig([[0,0],[9,0],[7,4],[2,4]],{H:150}).poly([[0,0],[9,0],[7,4],[2,4]]).seg([2,0],[2,4]).ra([2,0],[1,0],[0,1]).lab([0,0],[9,0],'a').lab([2,4],[7,4],'c').lab([9,0],[7,4],'b').lab([0,0],[2,4],'d').lab([2,0],[2,4],'h',{ref:[1,2],cls:'labp'}).svg(),'A = <b>(a + c) · h : 2</b>','u = <b>a + b + c + d</b>','a und c sind die beiden parallelen Seiten. Erst die Klammer rechnen.'],
+   ['Drachen',dkFig(2,5,2.5,'a','b','e','f'),'A = <b>e · f : 2</b>','u = <b>2 · (a + b)</b>','e und f sind die Diagonalen. Sie stehen senkrecht aufeinander.'],
+   ['Raute',dkFig(4,4,2.5,'a',null,'e','f'),'A = <b>e · f : 2</b>','u = <b>4 · a</b>','Vier gleich lange Seiten. Die Raute ist Drachen und Parallelogramm zugleich.']];
+  const head=el('section',{class:'sheet'},`<h2>Formelkarten</h2><p style="margin:0 0 12px;max-width:62ch">Erst lesen, dann verdecken: Sag die Formel laut und tipp zum Aufdecken auf die Karte. Was du nicht sofort weißt, schreibst du dreimal ins Heft.</p>`);
+  let hidden=false;const tog=el('button',{class:'btn'},'Formeln verdecken');head.append(tog);app.append(head);
+  const grid=el('div',{class:'cards'});
+  cards.forEach(c=>{const d=el('div',{class:'sheet fcard',tabindex:'0'},`<h3>${c[0]}</h3>${c[1]}<div class="fx">${c[2]}</div><div class="fx">${c[3]}</div><div class="note">${c[4]}</div>`);const rev=()=>d.classList.remove('hide');d.addEventListener('click',rev);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')rev();});grid.append(d);});
+  tog.addEventListener('click',()=>{hidden=!hidden;tog.textContent=hidden?'Alle Formeln zeigen':'Formeln verdecken';grid.querySelectorAll('.fcard').forEach(d=>d.classList.toggle('hide',hidden));});
+  app.append(grid);
+  app.append(el('section',{class:'sheet'},`<h2>Drei Dinge, die Punkte retten</h2>
+   <p><b>Fehlende Größe gesucht?</b> Setz ein, was du kennst, und rechne rückwärts. Beispiel Dreieck mit A = 24 cm² und g = 8 cm: 24 = 8 · h : 2. Erst mal 2: 48 = 8 · h. Dann durch 8: <mark>h = 6 cm</mark>.</p>
+   <p><b>Einheiten zuerst.</b> Alle Längen in dieselbe Einheit bringen, dann rechnen. 1 m = 10 dm = 100 cm = 1000 mm.</p>
+   <p style="margin-bottom:0"><b>Fläche oder Rand?</b> Bei Sachaufgaben fragst du dich: Wird etwas bedeckt (Rasen, Farbe, Fliesen)? Dann Flächeninhalt. Geht etwas außen herum (Zaun, Leiste, Rahmen)? Dann Umfang.</p>`));
+  app.append(el('section',{class:'sheet'},`<h2>Haus der Vierecke</h2><p style="max-width:62ch">Je weiter oben ein Viereck im Haus steht, desto mehr Eigenschaften hat es. Ein Viereck hat immer auch alle Eigenschaften der Vierecke, die unter ihm stehen und mit ihm verbunden sind.</p>
+   <div class="figbox"><svg class="fig" style="max-width:520px" viewBox="0 0 520 300" role="img" aria-label="Haus der Vierecke: oben Quadrat, darunter Rechteck und Raute, darunter Parallelogramm und Drachen, darunter Trapez, ganz unten das allgemeine Viereck">
+   <g class="dash" style="stroke-dasharray:none;stroke:#16233f;stroke-width:1.5"><line x1="260" y1="44" x2="150" y2="86"/><line x1="260" y1="44" x2="370" y2="86"/><line x1="150" y1="114" x2="150" y2="156"/><line x1="370" y1="114" x2="210" y2="156"/><line x1="370" y1="114" x2="400" y2="156"/><line x1="150" y1="184" x2="150" y2="226"/><line x1="150" y1="254" x2="260" y2="272"/><line x1="400" y1="184" x2="300" y2="272"/></g>
+   <g class="shape"><rect x="205" y="16" width="110" height="28" rx="4"/><rect x="95" y="86" width="110" height="28" rx="4"/><rect x="315" y="86" width="110" height="28" rx="4"/><rect x="80" y="156" width="150" height="28" rx="4"/><rect x="345" y="156" width="110" height="28" rx="4"/><rect x="95" y="226" width="110" height="28" rx="4"/><rect x="190" y="266" width="140" height="28" rx="4"/></g>
+   <g class="lab" text-anchor="middle"><text x="260" y="35">Quadrat</text><text x="150" y="105">Rechteck</text><text x="370" y="105">Raute</text><text x="155" y="175">Parallelogramm</text><text x="400" y="175">Drachen</text><text x="150" y="245">Trapez</text><text x="260" y="285">Viereck</text></g></svg></div>
+   <p class="note muted" style="margin-bottom:0;font-size:15px">So liest du es: Das Quadrat ist ein besonderes Rechteck und eine besondere Raute. Die Raute ist ein besonderes Parallelogramm und ein besonderer Drachen. Vergleich die Anordnung mit dem Haus aus deinem Heft, manche Bücher zeichnen noch das symmetrische Trapez dazu.</p>`));}
+
+function vUeben(){app.innerHTML='';
+  const pk=el('section',{class:'sheet pick'},`<div class="lbl">Thema</div><div class="chips" id="ct"></div><div class="lbl">Stufe</div><div class="chips" id="ca"></div>`);
+  const host=el('section',{class:'sheet',style:'scroll-margin-top:70px'});app.append(pk,host);
+  let first=true;const load=()=>{const t=nextTask(sel.topic,sel.afb);if(!first)host.scrollIntoView({block:'start'});first=false;renderTask(t,host,'practice',{next:load,done:clean=>{const k=t.topic+'|'+t.afb,c=store.cells[k]||{ok:0,seen:0};c.seen++;if(clean)c.ok++;store.cells[k]=c;save();}});};
+  const draw=()=>{const ct=$('#ct',pk),ca=$('#ca',pk);ct.innerHTML='';ca.innerHTML='';
+    TOPICS.concat([['mix','Gemischt']]).forEach(t=>ct.append(el('button',{class:'chip','aria-pressed':String(sel.topic===t[0]),onclick:()=>{sel.topic=t[0];draw();load();}},t[1])));
+    [1,2,3].forEach(a=>ca.append(el('button',{class:'chip','aria-pressed':String(sel.afb===a),onclick:()=>{sel.afb=a;draw();load();}},AFBN[a])));};
+  draw();load();}
+
+function vTest(){app.innerHTML='';
+  const intro=el('section',{class:'sheet'},`<h2>Probearbeit</h2><p style="max-width:62ch">15 Aufgaben quer durch alle Themen und alle drei Stufen, so gemischt wie in einer echten Arbeit. Du hast 45 Minuten. Während der Arbeit gibt es keine Tipps und keine Rückmeldung. Erst nach dem Abgeben siehst du, was stimmt, und bekommst zu jeder Aufgabe den Rechenweg.</p><p style="max-width:62ch">Leg dir Heft, Stift und Geodreieck bereit. Den Taschenrechner nur, wenn ihr ihn in der Arbeit benutzen dürft.</p>`);
+  intro.append(el('button',{class:'btn',onclick:startTest},'Probearbeit starten'));app.append(intro);}
+function startTest(){app.innerHTML='';
+  const planT=[['re',1],['pa',1],['dr',1,gDr2],['tr',1],['hv',1],['ko',1,gKo2],['re',2],['tr',2],['dk',2],['zf',2],['sa',2],['ko',2,gKo3],['hv',3],[pick(['re','pa','dr','dk']),3],['sa',3,gSaGarten]];
+  const tasks=planT.map(p=>{let t,n=0;do{t=p[2]?p[2]():nextTask(p[0],p[1]);n++;}while(t.parts.some(x=>x.k==='self')&&n<30);t.parts=t.parts.filter(x=>x.k!=='self');return t;});
+  const head=el('section',{class:'sheet testhead'},`<div><h2 style="margin:0">Probearbeit</h2><div class="muted" style="font-size:15px">Arbeite von oben nach unten. Was du nicht kannst, überspringst du erst einmal.</div></div><div class="timer" aria-label="Restzeit">45:00</div>`);app.append(head);
+  let left=45*60;const tm=$('.timer',head);timerId=setInterval(()=>{left--;if(left<=0){tm.textContent='Zeit um';clearInterval(timerId);timerId=null;return;}tm.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');},1000);
+  const ctr=tasks.map((t,i)=>{const s=el('section',{class:'sheet'});app.append(s);return renderTask(t,s,'test',{nr:i+1});});
+  const end=el('section',{class:'sheet'});const sb=el('button',{class:'btn',onclick:()=>{if(timerId){clearInterval(timerId);timerId=null;}sb.remove();
+    const by={1:[0,0],2:[0,0],3:[0,0]},weak={};let got=0,max=0;
+    ctr.forEach((c,i)=>{const r=c.grade(),t=tasks[i];r.forEach(ok=>{max++;by[t.afb][1]++;if(ok){got++;by[t.afb][0]++;}});if(r.some(ok=>!ok))weak[t.topic]=1;});
+    const pc=Math.round(got/max*100);
+    const res=el('section',{class:'sheet'},`<h2>Dein Ergebnis</h2><div class="big">${got} von ${max}</div><p style="margin:6px 0 0">Das sind ${pc} % der Teilaufgaben.</p><div class="bars">${[1,2,3].map(a=>`<div class="bar"><span>${AFBN[a].split(' · ')[0]}</span><span class="tr"><b style="width:${by[a][1]?by[a][0]/by[a][1]*100:0}%"></b></span><span>${by[a][0]} von ${by[a][1]}</span></div>`).join('')}</div><p style="max-width:62ch">${Object.keys(weak).length?'Hier lohnt sich noch eine Runde: <b>'+Object.keys(weak).map(k=>TNAME[k]).join(', ')+'</b>. Schau dir weiter unten bei den roten Aufgaben den Rechenweg an und üb das Thema dann gezielt.':'Alles richtig. Geh trotzdem die Rechenwege durch und prüf, ob du im Heft genauso sauber aufgeschrieben hast.'}</p>`);
+    const row=el('div',{class:'actions'});Object.keys(weak).slice(0,4).forEach(k=>row.append(el('button',{class:'btn ghost small',onclick:()=>{sel={topic:k,afb:2};go('ueben');}},TNAME[k]+' üben')));row.append(el('button',{class:'btn small',onclick:startTest},'Neue Probearbeit'));res.append(row);
+    head.after(res);res.scrollIntoView({block:'start'});}},'Abgeben und auswerten');
+  end.append(sb);app.append(end);window.scrollTo(0,0);}
+
+if(typeof document!=='undefined'&&app){document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));go('start');}
+</script>
+</body>
+</html>
