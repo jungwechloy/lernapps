@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Einladung 40 Feuer &amp; Flamme</title>
+<meta name="claude:search" content="Einladung zu Judiths 40. Geburtstag unter dem Motto Feuer und Flamme am 22. Januar 2027 in Friedrichsfehn. Die Seite zum Durchklicken beginnt mit einer brennenden 40, danach folgt man einem leuchtenden Weg durch den Abend: Feuerschale zu Hause, Spaziergang, Abendessen im Restaurant, Ausklang. Am Ende stehen Hinweise zur Anreise und die Bitte um Rückmeldung. Dunkles Schokobraun und Burgund mit Feuerfarben, Geburtstagseinladung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Sans:wght@400;500;700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<style>
+/* Gestaltung: ein Winterabend in Schokobraun und Burgund. Das Feuer wird am Anfang entzündet und wandert als Licht den Weg entlang bis zum Restaurant. */
+:root{
+  --nacht:#1b0e0c; --wein:#3a121b; --kohle:#3a2a25; --creme:#f6ead8; --sand:#c9b6a0;
+  --glut:#e4541a; --flamme:#f7a531; --butter:#f6dc8c;
+  --schau:"Abril Fatface","Bodoni 72","Didot",Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --hand:"La Belle Aurore","Bradley Hand","Segoe Script",cursive;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nacht);color:var(--creme);font:400 1.0625rem/1.65 var(--sans);overflow-x:hidden}
+h1,h2,h3,p,dl,dd{margin:0}
+h2,h3{font-family:var(--schau);font-weight:400;text-wrap:balance}
+.rahmen{width:min(100% - 3rem,38rem);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--butter);outline-offset:3px}
+.hand{font-family:var(--hand);color:var(--butter);line-height:1.2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("feuer","kalt");</script>
+
+<!-- ========== 1 · AUFTAKT ========== -->
+<style>
+.auftakt{position:relative;background:var(--nacht);overflow:hidden;padding:2.5rem 0 3rem;text-align:center}
+.auftakt::before{content:"";position:absolute;left:50%;top:42%;width:150vmin;height:150vmin;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(228,84,26,.32),rgba(150,30,40,.12) 55%,transparent);pointer-events:none}
+.auftakt canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#feuer{mix-blend-mode:screen}
+.auftakt .rahmen{position:relative}
+.anlass{font-size:.95rem;font-weight:500;color:var(--sand)}
+.auftakt h1{font-family:var(--schau);font-weight:400;margin-top:clamp(5rem,22vw,9rem)}
+.zahl{display:block;font-size:clamp(13rem,66vw,24rem);line-height:.8;color:#a8300a;text-shadow:0 0 .22em rgba(255,110,20,.5)}
+.grund{display:inline-block;width:0;height:0}
+.motto{display:block;font-size:clamp(2rem,9vw,3.2rem);line-height:1.1;margin-top:1.6rem;color:var(--creme)}
+.eckdaten{font-size:1.125rem;line-height:1.5;margin-top:1.5rem}
+.eckdaten strong{display:block;font-weight:700;color:var(--flamme)}
+/* Vor dem Anzünden. Ohne JavaScript ist alles sofort sichtbar. */
+.zuenden{display:none}
+.feuer .auftakt{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.feuer .auftakt::before{transition:opacity 4s ease}
+.kalt .auftakt::before{opacity:0}
+.kalt .auftakt h1,.kalt .eckdaten,.kalt main{display:none}
+.kalt .zuenden{display:block;position:relative;margin-top:clamp(2rem,9vw,3.5rem)}
+.ansage{font-family:var(--schau);font-size:clamp(2rem,9.2vw,3.4rem);line-height:1.08;text-wrap:balance}
+.ansage span{display:block}
+.ansage span + span{margin-top:.3em}
+/* Feuerstelle: zwei Feuersteine über einem Strohnest. Jeder Tipp ist ein Schlag. */
+.stelle{display:block;position:relative;width:min(100%,19rem);height:13rem;margin:1.6rem auto 0;padding:0;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.stein{position:absolute;top:.2rem;width:5.4rem;transition:opacity 1s ease}
+.stein svg{display:block;width:100%;height:auto;animation:wippen 2.2s ease-in-out infinite}
+.stein.links{left:calc(50% - 7.5rem);transform:rotate(-14deg)}
+.stein.rechts{right:calc(50% - 7.5rem);transform:rotate(14deg)}
+.stein.rechts svg{animation-name:wippen-r}
+@keyframes wippen{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+@keyframes wippen-r{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
+.stroh{position:absolute;left:50%;bottom:0;width:15rem;height:auto;transform:translateX(-50%);overflow:visible}
+.stroh path{fill:none;stroke-linecap:round;transition:stroke 1.2s ease}
+.stelle.brennt .stein,.stelle.brennt .ring{opacity:0}
+.ring{position:absolute;left:50%;top:2.45rem;width:3.4rem;height:3.4rem;margin:-1.7rem 0 0 -1.7rem;border:2px solid var(--butter);border-radius:50%;animation:ring 1.6s ease-out infinite;pointer-events:none;transition:opacity .4s}
+@keyframes ring{from{transform:scale(.45);opacity:.9}to{transform:scale(1.5);opacity:0}}
+.zaehler{display:flex;justify-content:center;gap:.5rem;margin-top:.5rem}
+.zaehler i{width:.6rem;height:.6rem;border-radius:50%;border:1.5px solid var(--butter);transition:background-color .3s}
+.zaehler i.voll{background:var(--flamme);border-color:var(--flamme)}
+.tipp{margin-top:.9rem;font-weight:500;color:var(--butter);min-height:1.7em}
+#zuenden{position:absolute;left:50%;bottom:5.2rem;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.entfacht .zahl{animation:glut 3.4s ease both}
+@keyframes glut{from{color:var(--kohle);text-shadow:none}}
+.entfacht .motto,.entfacht .eckdaten{animation:auf 2s ease 1.2s both}
+@keyframes auf{from{opacity:0}to{opacity:1}}
+</style>
+<header class="auftakt" data-halt="">
+  <div class="rahmen">
+    <p class="anlass">Einladung zu meinem Geburtstag</p>
+    <h1>
+      <span class="zahl">40<i class="grund"></i></span>
+      <span class="motto">Feuer &amp; Flamme</span>
+    </h1>
+    <!-- TEXT: Startbildschirm vor dem Anzünden -->
+    <div class="zuenden">
+      <p class="ansage"><span>40 Kerzen auspusten?</span><span>Ich mache lieber Feuer.</span></p>
+      <button type="button" class="stelle" id="steine" aria-label="Feuersteine aneinanderschlagen">
+        <span class="stein links"><svg viewBox="0 0 90 80" aria-hidden="true"><polygon points="8,40 22,12 55,6 82,28 76,58 48,74 18,66" fill="#6e625a"/><polygon points="22,12 55,6 82,28 50,38" fill="#93857a"/><polygon points="8,40 22,12 50,38 18,66" fill="#574c46"/><polygon points="50,38 82,28 76,58 48,74" fill="#7c6f66"/></svg></span>
+        <span class="stein rechts"><svg viewBox="0 0 90 80" aria-hidden="true"><polygon points="10,30 34,8 68,10 84,38 72,66 40,74 14,58" fill="#665b54"/><polygon points="34,8 68,10 84,38 46,36" fill="#8c7f75"/><polygon points="10,30 34,8 46,36 14,58" fill="#7a6d64"/><polygon points="46,36 84,38 72,66 40,74" fill="#4f4540"/></svg></span>
+        <span class="ring"></span>
+        <svg class="stroh" viewBox="0 0 240 110" aria-hidden="true"></svg>
+      </button>
+      <!-- TEXT: Hinweis unter den Steinen. Die weiteren Texte stehen im Skript unter "Feuersteine". -->
+      <p class="tipp" id="tipp" aria-live="polite">Tippt drei Mal auf die Feuersteine</p>
+      <p class="zaehler" id="zaehler" aria-hidden="true"><i></i><i></i><i></i></p>
+      <button type="button" id="zuenden" tabindex="-1" aria-hidden="true"></button>
+    </div>
+    <!-- TEXT: Datum, Uhrzeit, Ort -->
+    <p class="eckdaten"><strong>Freitag, 22. Januar 2027</strong>ab 16 Uhr in Friedrichsfehn</p>
+  </div>
+  <canvas id="feuer" aria-hidden="true"></canvas>
+  <canvas id="glut" aria-hidden="true"></canvas>
+</header>
+
+<main>
+
+<!-- ========== 2 · PERSÖNLICHER TEXT ========== -->
+<style>
+.brief{min-height:92svh;display:flex;align-items:center;padding:5rem 0}
+.anrede{font-size:2.6rem}
+.brief h2{font-size:clamp(2rem,8.4vw,3rem);line-height:1.12;margin-top:.6rem}
+.brief .text{margin-top:1.8rem;display:grid;gap:1.05rem;color:#ead9c2;font-size:1.125rem}
+</style>
+<section class="brief" data-halt="Weiter zur Einladung">
+  <div class="rahmen">
+    <!-- TEXT: Einladungstext -->
+    <p class="hand anrede">Ihr Lieben,</p>
+    <h2>ich werde 40 und möchte das mit euch feiern!</h2>
+    <div class="text">
+      <p>Eine große Party brauche ich dafür nicht. Ich wünsche mir einen Winterabend mit euch: erst am Feuer bei mir, dann zusammen zu Fuß zum Essen.</p>
+      <p>Kommt mit, ich zeige euch den Weg durch den Abend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 3 · DER WEG DURCH DEN ABEND ========== -->
+<style>
+.weg{position:relative;background:linear-gradient(var(--nacht),var(--wein) 45%,var(--wein) 70%,var(--nacht))}
+.weg > svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.weg .basis{fill:none;stroke:rgba(246,234,216,.16);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+.weg .hell{fill:none;stroke:var(--flamme);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(247,165,49,.8))}
+.weg .laterne{fill:rgba(246,234,216,.22);transition:fill .5s}
+.weg .laterne.an{fill:var(--butter)}
+.weg .punkt{fill:var(--nacht);stroke:rgba(246,234,216,.35);stroke-width:2;transition:fill .6s,stroke .6s}
+.weg .punkt.an{fill:var(--flamme);stroke:var(--butter)}
+.licht{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.licht::before{content:"";position:absolute;left:-110px;top:-110px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,60,.42),rgba(228,84,26,.14) 55%,transparent);animation:flackern 1.7s ease-in-out infinite}
+.licht::after{content:"";position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff3cf;box-shadow:0 0 14px 5px rgba(255,190,90,.9)}
+@keyframes flackern{0%,100%{transform:scale(1);opacity:1}35%{transform:scale(.9);opacity:.82}60%{transform:scale(1.07);opacity:.95}80%{transform:scale(.95);opacity:.88}}
+.halt{position:relative;min-height:82svh;display:flex;flex-direction:column;justify-content:center;padding:3rem 0 3rem 4.4rem}
+.dunkel .halt > *{opacity:.28;transition:opacity .9s ease}
+.dunkel .halt.an > *{opacity:1}
+.zeit{font-family:var(--schau);font-size:clamp(2.6rem,12vw,4rem);line-height:1;color:var(--flamme)}
+.zeit small{display:block;font:500 1rem/1.4 var(--sans);color:var(--sand)}
+.halt h3{font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.15;margin-top:1rem}
+.halt p.was{margin-top:.8rem;color:#ead9c2;max-width:26rem}
+.mitmach{margin-top:.6rem;font-weight:500;color:var(--butter);min-height:1.7em}
+.brot{margin-top:1.2rem;max-width:20rem}
+#brot{display:block;width:100%;padding:0;background:none;border:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#brot svg{display:block;width:100%;height:auto;overflow:visible}
+.teig{stroke:#f0e2c0}
+.hitze{fill:#e4541a;opacity:.25;filter:blur(7px);transition:opacity .3s}
+#brot.heiss .hitze{opacity:.95}
+.fackeln{display:flex;gap:.35rem;margin-top:1rem}
+.fackel{position:relative;width:2.9rem;height:6rem;padding:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.stiel{position:absolute;left:50%;bottom:0;width:.5rem;height:3.5rem;margin-left:-.25rem;background:#8a5a35;border-radius:2px}
+.stiel::before{content:"";position:absolute;left:-.2rem;top:-.6rem;width:.9rem;height:1rem;background:#4a3326;border-radius:3px}
+.flamme{position:absolute;left:50%;bottom:3.85rem;width:1.35rem;height:2rem;margin-left:-.675rem;background:radial-gradient(circle at 50% 72%,#fff3cf 0 16%,#f7a531 44%,#e4541a 78%);border-radius:50% 50% 50% 50%/64% 64% 36% 36%;box-shadow:0 0 22px 8px rgba(247,165,49,.45);transform-origin:50% 100%;transform:scale(0);transition:transform .35s ease}
+.fackel.an .flamme{transform:scale(1);animation:zuengeln 1s ease-in-out infinite alternate}
+.fackel:nth-child(2n).an .flamme{animation-duration:1.3s}
+@keyframes zuengeln{from{transform:scale(1,.94) skewX(-4deg)}to{transform:scale(.94,1.1) skewX(5deg)}}
+.himmel{min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:3rem 0 5.5rem 4.4rem}
+.himmel .hand{font-size:2.3rem;transform:rotate(-3deg);transform-origin:left center}
+.himmel{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.himmel .mitmach{margin-top:1.2rem}
+.halt .hand{font-size:1.9rem;margin-top:1.4rem;transform:rotate(-3deg);transform-origin:left center}
+</style>
+<section class="weg">
+  <svg aria-hidden="true"><path class="basis"/><path class="hell"/><g class="lichter"></g></svg>
+  <div class="licht" aria-hidden="true"></div>
+  <div class="rahmen">
+    <!-- TEXT: Ablauf. Jede Station ist ein <div class="halt">. data-halt ist die Beschriftung des Weiter-Knopfs, der hierher führt. -->
+    <div class="halt" data-halt="Los geht&#39;s um 16 Uhr">
+      <p class="zeit">16 Uhr</p>
+      <h3>Wir starten bei mir am Feuer</h3>
+      <p class="was">Die Feuerschale brennt. Es gibt Stockbrot, Glühwein und Kinderpunsch.</p>
+      <p class="hand">Stockbrot für alle!</p>
+      <!-- Mitmachen: Stockbrot gedrückt halten, bis es goldbraun ist. Texte dazu im Skript unter "Stockbrot". -->
+      <div class="brot">
+        <button type="button" id="brot" aria-label="Stockbrot ins Feuer halten: gedrückt halten">
+          <svg viewBox="0 0 260 96" aria-hidden="true"><ellipse class="hitze" cx="196" cy="84" rx="62" ry="13"/><line x1="8" y1="74" x2="250" y2="34" stroke="#8a5a35" stroke-width="5" stroke-linecap="round"/><path class="teig" d="M150 51 q9 -17 19 -3 q9 13 19 -4 q9 -16 19 -3 q9 12 19 -4" fill="none" stroke-width="17" stroke-linecap="round"/></svg>
+        </button>
+        <p class="mitmach" id="brottext" aria-live="polite">Probiert es schon mal: Stockbrot gedrückt halten.</p>
+      </div>
+    </div>
+    <div class="halt" data-halt="Weiter: mit Fackeln los">
+      <p class="zeit"><small>danach</small>Los!</p>
+      <h3>Mit Fackeln zum Restaurant</h3>
+      <p class="was">Wir spazieren zusammen durch Friedrichsfehn. Unterwegs gibt es ein paar kleine Aufgaben.</p>
+      <p class="hand">Die erste: Fackeln anzünden.</p>
+      <!-- Mitmachen: jede Fackel antippen -->
+      <div class="fackeln" id="fackeln">
+        <button type="button" class="fackel" aria-pressed="false" aria-label="Fackel 1 anzünden"><i class="flamme"></i><i class="stiel"></i></button>
+        <button type="button" class="fackel" aria-pressed="false" aria-label="Fackel 2 anzünden"><i class="flamme"></i><i class="stiel"></i></button>
+        <button type="button" class="fackel" aria-pressed="false" aria-label="Fackel 3 anzünden"><i class="flamme"></i><i class="stiel"></i></button>
+        <button type="button" class="fackel" aria-pressed="false" aria-label="Fackel 4 anzünden"><i class="flamme"></i><i class="stiel"></i></button>
+        <button type="button" class="fackel" aria-pressed="false" aria-label="Fackel 5 anzünden"><i class="flamme"></i><i class="stiel"></i></button>
+      </div>
+      <p class="mitmach" id="fackeltext" aria-live="polite">Tippt die Fackeln an.</p>
+    </div>
+    <div class="halt" data-halt="Weiter: das Abendessen">
+      <p class="zeit"><small>gegen</small>18 Uhr</p>
+      <h3>Wir kommen an im Feuer &amp; Flamme</h3>
+      <p class="was">Im Restaurant Feuer &amp; Flamme essen wir alle zusammen zu Abend.</p>
+      <p class="hand">Hunger mitbringen.</p>
+    </div>
+    <div class="halt" data-halt="Weiter: der Ausklang">
+      <p class="zeit"><small>später</small>Open End</p>
+      <h3>Wir bleiben noch sitzen</h3>
+      <p class="was">Gemütlicher Ausklang, solange es schön ist.</p>
+    </div>
+    <!-- TEXT: Finale unter dem Feuerwerk -->
+    <div class="himmel" data-halt="Und zum Schluss …">
+      <p class="hand" id="finale">Auf uns und auf einen schönen Abend!</p>
+      <p class="mitmach">Tippt in den Himmel für mehr Feuerwerk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 4 · HINWEISE ========== -->
+<style>
+.hinweise{padding:6rem 0 4rem}
+.hinweise h2{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.15}
+.hinweise dl{margin-top:2rem;display:grid;gap:2rem}
+.hinweise dt{font-weight:700;color:var(--butter);padding-top:1rem;border-top:1.5px solid var(--kohle)}
+.hinweise dd{margin-top:.4rem;color:#ead9c2}
+</style>
+<section class="hinweise" data-halt="Weiter: Gut zu wissen">
+  <div class="rahmen">
+    <h2>Gut zu wissen</h2>
+    <!-- TEXT: Organisatorisches -->
+    <dl>
+      <div>
+        <dt>Mit dem Auto</dt>
+        <dd>Wer mit dem Auto kommt, kann es schon vor der Feier am Restaurant abstellen. Für den Rückweg zu mir organisieren wir eine Mitfahrgelegenheit. Genaueres dazu folgt.</dd>
+      </div>
+      <div>
+        <dt>Wir sind draußen</dt>
+        <dd>Am Feuer und beim Spaziergang sind wir an der frischen Luft. Kommt gern dick eingepackt.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- ========== 5 · RÜCKMELDUNG ========== -->
+<style>
+.antwort{background:var(--wein);padding:5.5rem 0 7rem}
+.antwort h2{font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.1}
+.antwort .bitte{margin-top:1.2rem;font-size:1.125rem}
+.frist{font-family:var(--schau);font-size:clamp(3rem,15vw,5rem);line-height:1;color:var(--flamme);margin-top:.5rem}
+.antwort .dazu{margin-top:1.2rem;color:#ead9c2}
+.freude{margin-top:3rem;font-size:1.125rem}
+.unterschrift{font-size:3rem;margin-top:.4rem;transform:rotate(-3deg);transform-origin:left center}
+.kalender{margin-top:3rem;padding-top:1.75rem;border-top:1px solid rgba(246,234,216,.18);display:flex;flex-wrap:wrap;gap:.9rem 1.75rem;align-items:center}
+.knopf{display:inline-block;font:700 1rem/1.2 var(--sans);text-decoration:none;color:var(--nacht);background:var(--flamme);padding:.95rem 1.5rem;border:0;border-radius:999px;cursor:pointer;transition:background-color .2s}
+.knopf:hover{background:var(--butter)}
+.knopf.leise{background:none;color:var(--creme);padding:.95rem 0;border-radius:0;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:var(--glut)}
+.knopf.leise:hover{background:none;color:var(--butter)}
+.knopf[hidden]{display:none}
+/* Weiter-Knopf: führt Station für Station durch die Seite */
+#weiter{position:fixed;left:50%;bottom:max(1.1rem,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;white-space:nowrap;font:700 1rem/1.2 var(--sans);color:var(--nacht);background:var(--butter);border:0;border-radius:999px;padding:.95rem 1.5rem;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.55);animation:auf 1.2s ease both}
+#weiter[hidden]{display:none}
+#feuerwerk{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+</style>
+<section class="antwort" data-halt="Weiter: Seid ihr dabei?">
+  <div class="rahmen">
+    <!-- TEXT: Rückmeldung -->
+    <h2>Seid ihr dabei?</h2>
+    <p class="bitte">Gebt mir bitte Bescheid bis zum</p>
+    <p class="frist">10. Januar</p>
+    <p class="dazu">Eine kurze Nachricht oder ein Anruf genügt. Schreibt gern dazu, mit wie vielen Großen und Kleinen ihr kommt.</p>
+    <p class="freude">Ich freue mich riesig auf euch!</p>
+    <p class="hand unterschrift">Eure Judith</p>
+    <div class="kalender">
+      <a class="knopf" id="kal-google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Judiths%2040.%20Geburtstag%20%E2%80%93%20Feuer%20%26%20Flamme&amp;dates=20270122T150000Z/20270122T210000Z&amp;location=Friedrichsfehn" target="_blank" rel="noopener">In Google Kalender eintragen</a>
+      <button class="knopf leise" id="kal-ics" type="button" hidden>Kalenderdatei laden (Apple, Outlook)</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<button type="button" id="weiter" hidden>Weiter</button>
+
+<script>
+/* ============================================================
+   TERMIN FÜR DEN KALENDER – hier anpassen
+   Zeiten mit Zeitzone angeben (+01:00 = Winterzeit in Deutschland).
+   ============================================================ */
+const TERMIN = {
+  titel: "Judiths 40. Geburtstag – Feuer & Flamme",
+  beginn: "2027-01-22T16:00:00+01:00",
+  ende:   "2027-01-22T22:00:00+01:00",
+  ort: "Friedrichsfehn",
+  beschreibung: "Ab 16 Uhr Feuerschale, Stockbrot, Glühwein und Kinderpunsch bei Judith. Danach Spaziergang zum Restaurant Feuer & Flamme, Abendessen gegen 18 Uhr."
+};
+
+/* ---------- Kalender ---------- */
+(function () {
+  const utc = iso => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const von = utc(TERMIN.beginn), bis = utc(TERMIN.ende);
+
+  const google = document.getElementById("kal-google");
+  google.href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent(TERMIN.titel)
+    + "&dates=" + von + "/" + bis
+    + "&details=" + encodeURIComponent(TERMIN.beschreibung)
+    + "&location=" + encodeURIComponent(TERMIN.ort);
+
+  // Die Kalenderdatei lässt sich nur laden, wenn die Seite direkt im Browser
+  // geöffnet ist. In einer eingebetteten Ansicht bleibt der Knopf ausgeblendet.
+  let eingebettet = true;
+  try { eingebettet = window.self !== window.top; } catch (e) {}
+  if (eingebettet) return;
+
+  const esc = s => String(s).replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+  const ics = document.getElementById("kal-ics");
+  ics.hidden = false;
+  ics.addEventListener("click", function () {
+    const zeilen = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Einladung//Feuer und Flamme//DE",
+      "BEGIN:VEVENT",
+      "UID:40-feuer-und-flamme-" + von + "@einladung",
+      "DTSTAMP:" + utc(new Date().toISOString()),
+      "DTSTART:" + von, "DTEND:" + bis,
+      "SUMMARY:" + esc(TERMIN.titel),
+      "LOCATION:" + esc(TERMIN.ort),
+      "DESCRIPTION:" + esc(TERMIN.beschreibung),
+      "END:VEVENT", "END:VCALENDAR"
+    ];
+    const url = URL.createObjectURL(new Blob([zeilen.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = "40-feuer-und-flamme.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
+})();
+
+/* ---------- Glutpartikel im Auftakt ---------- */
+(function () {
+  const ANZAHL = 34;          // mehr = dichter, weniger = ruhiger
+  const TEMPO = 1;            // 0.5 = halb so schnell
+  const canvas = document.getElementById("glut");
+  const ctx = canvas.getContext && canvas.getContext("2d");
+  if (!ctx) return;
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const farben = ["255,170,60", "255,140,40", "255,96,24", "255,226,170"];
+  let w = 0, h = 0, funken = [], laeuft = false, sichtbar = true, zuletzt = 0;
+
+  function neu(f, start) {
+    f.x = (0.08 + Math.random() * 0.84) * w;
+    f.x = (0.2 + Math.random() * 0.6) * w;
+    f.y = start ? h * (0.05 + Math.random() * 0.55) : h * (0.3 + Math.random() * 0.3);
+    f.r = 0.7 + Math.random() * 1.6;
+    f.v = (18 + Math.random() * 34) * TEMPO;      // Pixel pro Sekunde
+    f.phase = Math.random() * 6.28;
+    f.schwung = 6 + Math.random() * 12;
+    f.farbe = farben[(Math.random() * farben.length) | 0];
+    f.leben = start ? Math.random() : 0;
+    f.dauer = 4 + Math.random() * 6;
+    return f;
+  }
+  function groesse() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const r = canvas.getBoundingClientRect();
+    w = r.width; h = r.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function zeichne(dt) {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = funken.length - 1; i >= 0; i--) {
+      const f = funken[i];
+      f.leben += dt / f.dauer;
+      let x = f.x, a;
+      if (f.stoss) {                              // Funken vom Anzünden
+        f.x += f.vx * dt; f.y += f.vy * dt;
+        f.vx *= 0.985; f.vy = f.vy * 0.985 + (f.g || 14) * dt;
+        if (f.leben >= 1) { funken.splice(i, 1); continue; }
+        x = f.x; a = (1 - f.leben) * 0.95;
+      } else {
+        f.y -= f.v * dt;
+        f.phase += dt * 0.6;
+        if (f.leben >= 1 || f.y < -10) neu(f, false);
+        x = f.x + Math.sin(f.phase) * f.schwung;
+        a = Math.sin(Math.min(f.leben, 1) * Math.PI) * 0.85;
+      }
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(" + f.farbe + "," + a.toFixed(3) + ")";
+      ctx.arc(x, f.y, f.r, 0, 6.2832);
+      ctx.fill();
+    }
+  }
+  function schritt(t) {
+    if (!laeuft) return;
+    const dt = Math.min((t - zuletzt) / 1000, 0.05); zuletzt = t;
+    zeichne(dt);
+    if (!brennt && !funken.length) { laeuft = false; return; }
+    requestAnimationFrame(schritt);
+  }
+  function pruefe() {
+    const soll = (brennt || funken.length) && sichtbar && !document.hidden && !ruhig.matches;
+    if (soll && !laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(schritt); }
+    else if (!soll) laeuft = false;
+  }
+
+  const wurzel = document.documentElement;
+  const knopf = document.getElementById("zuenden");
+  let brennt = !wurzel.classList.contains("kalt");
+
+  groesse();
+  if (brennt) { funken = Array.from({ length: ANZAHL }, () => neu({}, true)); zeichne(0); }
+
+  knopf.addEventListener("click", function () {
+    const k = knopf.getBoundingClientRect(), c = canvas.getBoundingClientRect();
+    const x0 = k.left + k.width / 2 - c.left, y0 = k.top + k.height / 2 - c.top;
+    wurzel.classList.remove("kalt");
+    wurzel.classList.add("entfacht");
+    brennt = true;
+    groesse();
+    funken = Array.from({ length: ANZAHL }, () => neu({}, false));
+    funken.forEach(f => { f.leben = 0; f.dauer += Math.random() * 6; });
+    if (!ruhig.matches) {
+      for (let i = 0; i < 54; i++) {
+        funken.push({
+          stoss: true, x: x0 + (Math.random() - 0.5) * k.width * 0.8, y: y0,
+          vx: (Math.random() - 0.5) * 150, vy: -(50 + Math.random() * 230),
+          r: 0.8 + Math.random() * 1.9, leben: 0, dauer: 1.1 + Math.random() * 2.2,
+          farbe: farben[(Math.random() * farben.length) | 0]
+        });
+      }
+    } else {
+      funken.forEach(f => neu(f, true));
+    }
+    zeichne(0);
+    pruefe();
+  });
+  window.addEventListener("resize", () => { groesse(); if (!laeuft) zeichne(0); });
+  // Funken von den Feuersteinen: fallen nach unten ins Stroh
+  window.funkenStoss = function (cx, cy, n) {
+    if (ruhig.matches) return;
+    if (!w) groesse();
+    const c = canvas.getBoundingClientRect();
+    for (let i = 0; i < n; i++) funken.push({
+      stoss: true, g: 430, x: cx - c.left, y: cy - c.top,
+      vx: (Math.random() - 0.5) * 320, vy: 30 - Math.random() * 200,
+      r: 0.7 + Math.random() * 1.6, leben: 0, dauer: 0.5 + Math.random() * 0.7,
+      farbe: farben[(Math.random() * farben.length) | 0]
+    });
+    pruefe();
+  };
+  document.addEventListener("visibilitychange", pruefe);
+  if (ruhig.addEventListener) ruhig.addEventListener("change", pruefe);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(e => { sichtbar = e[0].isIntersecting; pruefe(); }).observe(canvas);
+  }
+  pruefe();
+})();
+
+/* ---------- Flammen: die 40 brennt (WebGL) ---------- */
+(function () {
+  const HOEHE = 1.0;          // Flammenhöhe: 0.7 = niedriger, 1.3 = höher
+  const wurzel = document.documentElement;
+  const buehne = document.querySelector(".auftakt");
+  const zahl = document.querySelector(".zahl");
+  const cv = document.getElementById("feuer");
+  const knopf = document.getElementById("zuenden");
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let gl = null;
+  try { gl = cv.getContext("webgl", { alpha: false, antialias: false }); } catch (e) {}
+  if (!gl) { cv.style.display = "none"; return; }
+
+  const VS = "attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}";
+  const FS = `
+precision highp float;
+uniform sampler2D uM; uniform vec2 uR; uniform float uT, uI, uH;
+varying vec2 v;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+  return mix(mix(hash(i), hash(i+vec2(1.,0.)), f.x), mix(hash(i+vec2(0.,1.)), hash(i+vec2(1.,1.)), f.x), f.y); }
+float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < 4; i++){ s += a*noise(p); p = p*2.03 + 17.; a *= .5; } return s; }
+void main(){
+  float asp = uR.x / uR.y;
+  vec2 p = vec2(v.x * asp, v.y) / uH;                       // in Ziffernhöhen
+  float t = uT;
+  // Verwirbelung, die nach oben wandert
+  vec2 q = vec2(p.x * 2.6, p.y * 1.9 - t * 1.5);
+  float dx = (noise(q) - .5) * 1.0 + (noise(q * 2.7 + 3.1) - .5) * .5;
+  float lick = uH * uI * (.75 + .55 * noise(vec2(p.x * 1.6, t * .8)));
+  float heat = 0.;
+  float j = hash(gl_FragCoord.xy + fract(t) * 61.);          // Streuung gegen Streifen
+  for (int i = 0; i < 26; i++) {
+    float f = (float(i) + j) / 26.;
+    float h = f * f * lick;                                 // Blick nach unten
+    vec2 o = vec2(dx * h * .55 / asp, -h);
+    heat += texture2D(uM, v + o).r * (1. - f * .85);
+  }
+  heat /= 13.0;
+  float e = fbm(vec2(p.x * 4.2, p.y * 3.0 - t * 2.3));
+  heat *= .30 + 1.45 * e;
+  heat *= smoothstep(0., .3, uI);
+  vec3 c = vec3(0.);
+  c = mix(c, vec3(.42, .03, .0), smoothstep(.10, .30, heat));
+  c = mix(c, vec3(.93, .27, .02), smoothstep(.26, .52, heat));
+  c = mix(c, vec3(1., .66, .14), smoothstep(.48, .78, heat));
+  c = mix(c, vec3(1., .93, .68), smoothstep(.78, 1.08, heat));
+  gl_FragColor = vec4(c, 1.);
+}`;
+  function shader(typ, src) { const s = gl.createShader(typ); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+  const vs = shader(gl.VERTEX_SHADER, VS), fs = shader(gl.FRAGMENT_SHADER, FS);
+  const prog = gl.createProgram();
+  if (!vs || !fs) { cv.style.display = "none"; return; }
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { cv.style.display = "none"; return; }
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const a = gl.getAttribLocation(prog, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(prog, n);
+  const uR = U("uR"), uT = U("uT"), uI = U("uI"), uH = U("uH");
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+  // Die Ziffern als Brennstoff: an derselben Stelle gezeichnet wie der Text auf der Seite
+  const maske = document.createElement("canvas"), m = maske.getContext("2d");
+  function einrichten() {
+    const b = buehne.getBoundingClientRect();
+    const s = Math.max(0.6, Math.min(1, (window.devicePixelRatio || 1) * 0.5));
+    cv.width = maske.width = Math.max(2, Math.round(b.width * s));
+    cv.height = maske.height = Math.max(2, Math.round(b.height * s));
+    const stil = getComputedStyle(zahl), knoten = zahl.firstChild;
+    const bereich = document.createRange(); bereich.selectNodeContents(knoten);
+    const z = bereich.getBoundingClientRect();
+    const grund = zahl.querySelector(".grund").getBoundingClientRect().bottom;
+    m.fillStyle = "#000"; m.fillRect(0, 0, maske.width, maske.height);
+    m.fillStyle = "#fff"; m.textBaseline = "alphabetic"; m.textAlign = "left";
+    m.font = stil.fontWeight + " " + parseFloat(stil.fontSize) * s + "px " + stil.fontFamily;
+    m.fillText(knoten.textContent, (z.left - b.left) * s, (grund - b.top) * s);
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maske);
+    gl.uniform2f(uR, cv.width, cv.height);
+    gl.uniform1f(uH, parseFloat(stil.fontSize) * 0.72 / b.height * HOEHE);
+  }
+
+  let staerke = 0, start = 0, laeuft = false, sichtbar = true, zuletzt = 0, zeit = 0;
+  function bild() { gl.uniform1f(uT, zeit); gl.uniform1f(uI, staerke); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  function schritt(t) {
+    if (!laeuft) return;
+    zeit += Math.min((t - zuletzt) / 1000, 0.05); zuletzt = t;
+    const x = Math.min((t - start) / 3800, 1);
+    staerke = 1 - Math.pow(1 - x, 3);
+    bild();
+    requestAnimationFrame(schritt);
+  }
+  function pruefe() {
+    const brennt = vor || !wurzel.classList.contains("kalt");
+    const soll = brennt && sichtbar && !document.hidden && !ruhig.matches;
+    if (soll && !laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(schritt); }
+    else if (!soll) laeuft = false;
+  }
+  knopf.addEventListener("click", function () {
+    requestAnimationFrame(function () {
+      einrichten(); start = performance.now();
+      if (ruhig.matches) { staerke = 1; zeit = 3; bild(); }   // ein stehendes Flammenbild
+      pruefe();
+    });
+  });
+  let vor = false;
+  window.strohBrennt = function (el) {
+    const b = buehne.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const s = Math.max(0.6, Math.min(1, (window.devicePixelRatio || 1) * 0.5));
+    cv.width = maske.width = Math.max(2, Math.round(b.width * s));
+    cv.height = maske.height = Math.max(2, Math.round(b.height * s));
+    m.fillStyle = "#000"; m.fillRect(0, 0, maske.width, maske.height);
+    m.fillStyle = "#fff"; m.beginPath();
+    m.ellipse((r.left + r.width / 2 - b.left) * s, (r.top + r.height * 0.62 - b.top) * s, r.width * 0.36 * s, r.height * 0.2 * s, 0, 0, 6.2832);
+    m.fill();
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maske);
+    gl.uniform2f(uR, cv.width, cv.height);
+    gl.uniform1f(uH, r.height * 1.25 / b.height);
+    vor = true; start = performance.now() - 600;
+    if (ruhig.matches) { staerke = 1; zeit = 3; bild(); }
+    pruefe();
+  };
+  let warten;
+  window.addEventListener("resize", function () { clearTimeout(warten); warten = setTimeout(function () { if (!wurzel.classList.contains("kalt")) { einrichten(); bild(); } }, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!wurzel.classList.contains("kalt")) { einrichten(); bild(); } });
+  document.addEventListener("visibilitychange", pruefe);
+  if ("IntersectionObserver" in window) new IntersectionObserver(e => { sichtbar = e[0].isIntersecting; pruefe(); }).observe(cv);
+})();
+
+/* ---------- Der Weg: das Licht wandert mit ---------- */
+(function () {
+  const wurzel = document.documentElement;
+  const weg = document.querySelector(".weg"), svg = weg.querySelector("svg");
+  const basis = svg.querySelector(".basis"), hell = svg.querySelector(".hell"), gruppe = svg.querySelector(".lichter");
+  const licht = weg.querySelector(".licht"), halte = Array.from(weg.querySelectorAll(".halt"));
+  const NS = "http://www.w3.org/2000/svg";
+  let total = 0, laternen = [], bereit = false;
+  weg.classList.add("dunkel");
+
+  function laengeBei(y) {                          // Weglänge an einer Höhe (der Weg läuft immer abwärts)
+    let lo = 0, hi = total;
+    for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (hell.getPointAtLength(m).y < y) lo = m; else hi = m; }
+    return lo;
+  }
+  function bauen() {
+    const b = weg.getBoundingClientRect();
+    if (!b.height) return;
+    const links = weg.querySelector(".rahmen").getBoundingClientRect().left - b.left;
+    const xa = links + 8, xb = links + 44, mitte = (xa + xb) / 2;
+    svg.setAttribute("width", b.width); svg.setAttribute("height", b.height);
+    svg.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+    const p = [[mitte, 0]];
+    halte.forEach(function (el, i) {
+      const z = el.querySelector(".zeit").getBoundingClientRect();
+      const y = z.bottom - b.top - 22, x = i % 2 ? xb : xa, vor = p[p.length - 1];
+      p.push([i % 2 ? xa : xb, (vor[1] + y) / 2]); p.push([x, y]);
+      el._x = x; el._y = y;
+    });
+    p.push([mitte, (p[p.length - 1][1] + b.height) / 2]); p.push([mitte, b.height]);
+    let d = "M" + p[0][0] + " " + p[0][1];
+    for (let i = 1; i < p.length; i++) { const a = p[i - 1], c = p[i], m = (a[1] + c[1]) / 2; d += " C" + a[0] + " " + m + " " + c[0] + " " + m + " " + c[0] + " " + c[1]; }
+    basis.setAttribute("d", d); hell.setAttribute("d", d);
+    total = hell.getTotalLength();
+    hell.style.strokeDasharray = total + " " + total;
+    while (gruppe.firstChild) gruppe.removeChild(gruppe.firstChild);
+    laternen = [];
+    for (let l = 40; l < total - 20; l += 58) {
+      const q = hell.getPointAtLength(l), c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", q.x + (laternen.length % 2 ? 11 : -11)); c.setAttribute("cy", q.y); c.setAttribute("r", 2.2); c.setAttribute("class", "laterne");
+      gruppe.appendChild(c); laternen.push({ l: l, el: c });
+    }
+    halte.forEach(function (el) {
+      el._l = laengeBei(el._y);
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", el._x); c.setAttribute("cy", el._y); c.setAttribute("r", 8); c.setAttribute("class", "punkt");
+      gruppe.appendChild(c); el._punkt = c;
+    });
+    bereit = true; zeigen();
+  }
+  function zeigen() {
+    if (!bereit) return;
+    const b = weg.getBoundingClientRect();
+    const y = Math.max(0, Math.min(b.height, window.innerHeight * 0.5 - b.top));
+    const l = laengeBei(y), q = hell.getPointAtLength(l);
+    hell.style.strokeDashoffset = total - l;
+    licht.style.transform = "translate(" + q.x + "px," + q.y + "px)";
+    licht.style.opacity = (y <= 0 || y >= b.height) ? 0 : 1;
+    halte.forEach(function (el) { const an = l >= el._l - 60; el.classList.toggle("an", an); el._punkt.classList.toggle("an", l >= el._l - 2); });
+    laternen.forEach(function (o) { o.el.classList.toggle("an", l >= o.l); });
+  }
+  let offen = false;
+  function rollen() { if (offen) return; offen = true; requestAnimationFrame(function () { offen = false; zeigen(); }); }
+  window.addEventListener("scroll", rollen, { passive: true });
+  let warten;
+  window.addEventListener("resize", function () { clearTimeout(warten); warten = setTimeout(bauen, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bauen);
+  document.getElementById("zuenden").addEventListener("click", function () { setTimeout(bauen, 60); setTimeout(bauen, 1200); });
+  bauen();
+})();
+
+/* ---------- Weiter-Knopf: Station für Station ---------- */
+(function () {
+  const wurzel = document.documentElement;
+  const knopf = document.getElementById("weiter");
+  const halte = Array.from(document.querySelectorAll("[data-halt]"));
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let frei = !wurzel.classList.contains("kalt");
+  function aktuell() {
+    let best = 0, abstand = Infinity;
+    halte.forEach(function (el, i) {
+      const r = el.getBoundingClientRect();
+      const ziel = r.height > window.innerHeight ? r.top + window.innerHeight / 2 : (r.top + r.bottom) / 2;
+      const a = Math.abs(ziel - window.innerHeight / 2);
+      if (a < abstand) { abstand = a; best = i; }
+    });
+    return best;
+  }
+  function beschriften() {
+    const n = halte[aktuell() + 1];
+    knopf.hidden = !frei || !n;
+    if (n) knopf.textContent = n.dataset.halt;
+  }
+  knopf.addEventListener("click", function () {
+    const n = halte[aktuell() + 1];
+    if (!n) return;
+    const hoch = n.getBoundingClientRect().height > window.innerHeight * 0.9;
+    n.scrollIntoView({ behavior: ruhig.matches ? "auto" : "smooth", block: hoch ? "start" : "center" });
+  });
+  let offen = false;
+  window.addEventListener("scroll", function () { if (offen) return; offen = true; requestAnimationFrame(function () { offen = false; beschriften(); }); }, { passive: true });
+  window.addEventListener("resize", beschriften);
+  document.getElementById("zuenden").addEventListener("click", function () { setTimeout(function () { frei = true; beschriften(); }, ruhig.matches ? 0 : 3200); });
+  beschriften();
+})();
+
+/* ---------- Feuersteine: drei Schläge, dann brennt das Stroh ---------- */
+(function () {
+  const TEXTE = ["Noch zwei Mal!", "Noch ein Mal!", "Es brennt!"];   // nach dem 1., 2. und 3. Schlag
+  const stelle = document.getElementById("steine"), tipp = document.getElementById("tipp");
+  const ausloeser = document.getElementById("zuenden"), stroh = stelle.querySelector(".stroh");
+  const L = stelle.querySelector(".links"), R = stelle.querySelector(".rechts");
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const NS = "http://www.w3.org/2000/svg", gelb = ["#d9b86a", "#c49a4a", "#e8d08e", "#a8803a", "#b98f45"], glut = ["#ff8a2a", "#ffd27a", "#e4541a", "#ffb347"];
+  const halme = [];
+  for (let i = 0; i < 90; i++) {
+    const cx = 120 + (Math.random() - 0.5) * 150, cy = 74 + (Math.random() - 0.5) * 30;
+    const l = 34 + Math.random() * 62, w = (Math.random() - 0.5) * 1.0;
+    const dx = Math.cos(w) * l / 2, dy = Math.sin(w) * l / 2, k = (Math.random() - 0.5) * 22;
+    const p = document.createElementNS(NS, "path");
+    p.setAttribute("d", "M" + (cx - dx).toFixed(1) + " " + (cy - dy).toFixed(1) + " Q" + cx.toFixed(1) + " " + (cy + k).toFixed(1) + " " + (cx + dx).toFixed(1) + " " + (cy + dy).toFixed(1));
+    p.style.stroke = gelb[i % gelb.length]; p.style.strokeWidth = (1.4 + Math.random() * 1.4).toFixed(1);
+    stroh.appendChild(p); halme.push(p);
+  }
+  let stufe = 0, fertig = false;
+  function schlag() {
+    if (ruhig.matches || !L.animate) return;
+    const o = { duration: 300, easing: "ease-in-out" };
+    L.animate([{ transform: "rotate(-14deg)" }, { transform: "translateX(1.95rem) rotate(6deg)", offset: 0.45 }, { transform: "rotate(-14deg)" }], o);
+    R.animate([{ transform: "rotate(14deg)" }, { transform: "translateX(-1.95rem) rotate(-6deg)", offset: 0.45 }, { transform: "rotate(14deg)" }], o);
+  }
+  function glimmen(n) { for (let i = 0; i < n; i++) halme[(Math.random() * halme.length) | 0].style.stroke = glut[i % 2]; }
+  stelle.addEventListener("click", function () {
+    if (fertig) return;
+    stufe++; schlag();
+    if (stufe >= 3) fertig = true;
+    setTimeout(function () {
+      const r = stelle.getBoundingClientRect();
+      if (window.funkenStoss) window.funkenStoss(r.left + r.width / 2, r.top + r.height * 0.22, 22 + stufe * 12);
+      glimmen(stufe * 7);
+      tipp.textContent = TEXTE[Math.min(stufe, 3) - 1];
+      document.querySelectorAll("#zaehler i").forEach(function (el, i) { el.classList.toggle("voll", i < stufe); });
+      if (!fertig) return;
+      stelle.classList.add("brennt");
+      halme.forEach(function (p, i) { p.style.stroke = glut[i % glut.length]; });
+      if (window.strohBrennt) window.strohBrennt(stroh);
+      setTimeout(function () { ausloeser.click(); }, ruhig.matches ? 500 : 2400);
+    }, ruhig.matches ? 0 : 135);
+  });
+})();
+
+/* ---------- Stockbrot: gedrückt halten, bis es goldbraun ist ---------- */
+(function () {
+  const TEXTE = {
+    blass: "Noch etwas blass. Weiter halten!",
+    gold: "Goldbraun! Jetzt loslassen.",
+    perfekt: "Perfekt!",
+    dunkel: "Oh, oh …",
+    verbrannt: "Verbrannt! Tippt für ein neues."
+  };
+  const knopf = document.getElementById("brot"), text = document.getElementById("brottext"), teig = knopf.querySelector(".teig");
+  const stufen = [[0, [240, 226, 192]], [2.4, [201, 138, 60]], [3.4, [150, 86, 36]], [4.6, [38, 24, 18]]];
+  let zeit = 0, haelt = false, zuletzt = 0, hin = false;
+  function farbe(t) {
+    for (let i = 1; i < stufen.length; i++) if (t <= stufen[i][0]) {
+      const a = stufen[i - 1], b = stufen[i], f = (t - a[0]) / (b[0] - a[0]);
+      return "rgb(" + a[1].map(function (v, k) { return Math.round(v + (b[1][k] - v) * f); }).join(",") + ")";
+    }
+    return "rgb(" + stufen[stufen.length - 1][1].join(",") + ")";
+  }
+  function lauf(t) {
+    if (!haelt) return;
+    zeit += Math.min((t - zuletzt) / 1000, 0.1); zuletzt = t;
+    teig.style.stroke = farbe(zeit);
+    text.textContent = zeit < 2.1 ? "…" : zeit < 3.5 ? TEXTE.gold : TEXTE.dunkel;
+    requestAnimationFrame(lauf);
+  }
+  function an(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (haelt) return;
+    if (hin) { hin = false; zeit = 0; teig.style.stroke = farbe(0); }
+    haelt = true; knopf.classList.add("heiss"); zuletzt = performance.now(); requestAnimationFrame(lauf);
+  }
+  function aus() {
+    if (!haelt) return;
+    haelt = false; knopf.classList.remove("heiss");
+    if (zeit < 2.1) text.textContent = TEXTE.blass;
+    else if (zeit < 3.5) { text.textContent = TEXTE.perfekt; hin = true; }
+    else { text.textContent = TEXTE.verbrannt; hin = true; }
+  }
+  knopf.addEventListener("pointerdown", an);
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (n) { knopf.addEventListener(n, aus); });
+  knopf.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  knopf.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") an(e); });
+  knopf.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") aus(); });
+})();
+
+/* ---------- Fackeln: antippen zum Anzünden ---------- */
+(function () {
+  const FERTIG = "Alle Fackeln brennen. Los geht's!";
+  const fackeln = Array.from(document.querySelectorAll("#fackeln .fackel")), text = document.getElementById("fackeltext");
+  fackeln.forEach(function (f) {
+    f.addEventListener("click", function () {
+      f.classList.add("an"); f.setAttribute("aria-pressed", "true");
+      const n = fackeln.filter(function (x) { return x.classList.contains("an"); }).length;
+      text.textContent = n === fackeln.length ? FERTIG : "Noch " + (fackeln.length - n) + (fackeln.length - n === 1 ? " Fackel" : " Fackeln");
+    });
+  });
+})();
+
+/* ---------- Feuerwerk am Ende des Weges ---------- */
+(function () {
+    const ziel = document.getElementById("finale"), himmel = document.querySelector(".himmel");
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!ziel || ruhig.matches) return;
+  const farben = ["246,220,140", "247,165,49", "228,84,26", "246,234,216", "236,112,130"];
+  let cv, ctx, W, H, teile = [], raketen = [], uhren = [], laeuft = false, zuletzt = 0, ende = 0;
+
+  function punkte() {                               // Umriss eines Herzens als Ziele für die Funken
+    const g = Math.min(W * 0.2, 84) / 16, liste = [];
+    [[1, 96], [0.58, 48]].forEach(function (ring) {
+      for (let i = 0; i < ring[1]; i++) {
+        const t = i / ring[1] * 6.2832;
+        liste.push([16 * Math.pow(Math.sin(t), 3) * g * ring[0], -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * g * ring[0]]);
+      }
+    });
+    return liste;
+  }
+  function mitteY() {                               // freier Himmel über dem Text
+    const g = Math.min(W * 0.2, 84);
+    return Math.max(g + 30, Math.min(H * 0.38, ziel.getBoundingClientRect().top - g - 60));
+  }
+  function platzen(r) {
+    if (r.text) {
+      punkte().forEach(function (p) {
+        teile.push({ x: r.x, y: r.y, x0: r.x, y0: r.y, tx: W / 2 + p[0], ty: r.y + p[1], t: 0, r: 1.8 + Math.random() * 1.3, farbe: Math.random() < 0.7 ? farben[4] : farben[0], text: true, vx: (Math.random() - 0.5) * 40, vy: 0 });
+      });
+      return;
+    }
+    const n = 64 + ((Math.random() * 30) | 0), f = r.farbe;
+    for (let i = 0; i < n; i++) {
+      const w = Math.random() * 6.2832, v = 50 + Math.random() * 190;
+      teile.push({ x: r.x, y: r.y, vx: Math.cos(w) * v, vy: Math.sin(w) * v, t: 0, dauer: 1.1 + Math.random() * 1.0, r: 1.1 + Math.random() * 1.5, farbe: Math.random() < 0.8 ? f : farben[3] });
+    }
+  }
+  function schritt(jetzt) {
+    if (!laeuft) return;
+    const dt = Math.min((jetzt - zuletzt) / 1000, 0.05); zuletzt = jetzt;
+    ctx.globalCompositeOperation = "destination-out"; ctx.fillStyle = "rgba(0,0,0,.22)"; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = raketen.length - 1; i >= 0; i--) {
+      const r = raketen[i]; r.y += r.vy * dt;
+      ctx.fillStyle = "rgba(246,220,140,.9)"; ctx.beginPath(); ctx.arc(r.x, r.y, 1.8, 0, 6.2832); ctx.fill();
+      if (r.y <= r.ty) { platzen(r); raketen.splice(i, 1); }
+    }
+    for (let i = teile.length - 1; i >= 0; i--) {
+      const p = teile[i]; p.t += dt; let a;
+      if (p.text) {
+        if (p.t < 0.9) { const e = 1 - Math.pow(1 - p.t / 0.9, 3); p.x = p.x0 + (p.tx - p.x0) * e; p.y = p.y0 + (p.ty - p.y0) * e; a = 1; }
+        else if (p.t < 3.0) { p.x = p.tx; p.y = p.ty; a = 0.65 + 0.35 * Math.sin(p.t * 9 + p.tx); }
+        else { p.vy += 60 * dt; p.x += p.vx * dt; p.y += p.vy * dt; a = 1 - (p.t - 3.0) / 1.4; }
+        if (p.t >= 4.4) { teile.splice(i, 1); continue; }
+      } else {
+        p.vx *= 0.985; p.vy = p.vy * 0.985 + 70 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+        a = Math.pow(1 - p.t / p.dauer, 1.4);
+        if (p.t >= p.dauer) { teile.splice(i, 1); continue; }
+      }
+      ctx.fillStyle = "rgba(" + p.farbe + "," + Math.max(a, 0).toFixed(3) + ")";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+    if (jetzt > ende && !teile.length && !raketen.length) { aus(); return; }
+    requestAnimationFrame(schritt);
+  }
+  function aus() { laeuft = false; uhren.forEach(clearTimeout); uhren = []; if (cv) { cv.remove(); cv = null; } }
+  function buehne() {
+    if (laeuft) return;
+    cv = document.createElement("canvas"); cv.id = "feuerwerk"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+    ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    teile = []; raketen = []; laeuft = true;
+    zuletzt = performance.now(); ende = zuletzt + 400;
+    requestAnimationFrame(schritt);
+  }
+  function los() {
+    if (laeuft) return;
+    buehne();
+    const plan = [0, 450, 900, 1500, 2000];
+    plan.forEach(function (ms, i) {
+      uhren.push(setTimeout(function () { raketen.push({ x: W * (0.18 + Math.random() * 0.64), y: H, ty: H * (0.16 + Math.random() * 0.3), vy: -H * 1.25, farbe: farben[i % farben.length] }); }, ms));
+    });
+    uhren.push(setTimeout(function () { raketen.push({ x: W / 2, y: H, ty: mitteY(), vy: -H * 1.25, text: true }); }, 2900));
+    ende = performance.now() + 3600;
+  }
+  // Eigene Raketen: jeder Tipp in den Himmel schickt eine los
+  himmel.addEventListener("click", function (e) {
+    buehne();
+    ende = Math.max(ende, performance.now() + 400);
+    raketen.push({ x: e.clientX, y: H, ty: Math.min(e.clientY, H * 0.75), vy: -H * 1.25, farbe: farben[(Math.random() * farben.length) | 0] });
+  });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); los(); } }, { threshold: 0.9 });
+    io.observe(ziel);
+  }
+})();
+</script>
+</body>
+</html>
